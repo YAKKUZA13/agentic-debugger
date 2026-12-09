@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agentic-debugger.local/schemas/evidence-v1.json",
+  "title": "Agentic Debugger Evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "artifactId", "observations", "coverage", "clocks"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "$ref": "#/definitions/id" },
+    "artifactId": { "$ref": "#/definitions/id" },
+    "observations": { "type": "array", "maxItems": 20000, "items": { "$ref": "#/definitions/observation" } },
+    "coverage": { "type": "array", "maxItems": 256, "items": { "$ref": "#/definitions/coverage" } },
+    "clocks": { "type": "array", "maxItems": 256, "items": { "$ref": "#/definitions/clock" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$" },
+    "shortText": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "strings": { "type": "array", "maxItems": 64, "items": { "$ref": "#/definitions/shortText" } },
+    "count": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "ms": { "type": "number", "minimum": -1000000000000000, "maximum": 1000000000000000 },
+    "unit": { "enum": ["ms", "bytes", "count", "ratio", "fps"] },
+    "scalar": { "type": ["boolean", "number", "string"], "maxLength": 512 },
+    "metric": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "value", "unit", "method"],
+          "properties": {
+            "status": { "const": "measured" },
+            "value": { "type": "number" },
+            "unit": { "$ref": "#/definitions/unit" },
+            "sampleCount": { "$ref": "#/definitions/count" },
+            "method": { "$ref": "#/definitions/shortText" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "unit", "reason"],
+          "properties": {
+            "status": { "enum": ["unavailable", "not-applicable"] },
+            "unit": { "$ref": "#/definitions/unit" },
+            "reason": { "$ref": "#/definitions/shortText" }
+          }
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object", "maxProperties": 128,
+      "propertyNames": { "$ref": "#/definitions/id" },
+      "additionalProperties": { "$ref": "#/definitions/metric" }
+    },
+    "context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["clockId"],
+      "properties": {
+        "documentId": { "$ref": "#/definitions/id" },
+        "targetId": { "$ref": "#/definitions/id" },
+        "threadId": { "$ref": "#/definitions/id" },
+        "clockId": { "$ref": "#/definitions/id" }
+      }
+    },
+    "ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifactId"],
+      "properties": {
+        "artifactId": { "$ref": "#/definitions/id" },
+        "observationId": { "$ref": "#/definitions/id" },
+        "locator": { "type": "string", "pattern": "^(row|event|sample|operation|span|signal):[0-9]{1,15}$" }
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "sourceId", "context", "metrics", "sourceRefs"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "kind": { "enum": ["interaction", "task", "frame", "network", "cpu-sample-group", "layout", "console-error", "http-error", "app-operation", "app-span", "mark"] },
+        "sourceId": { "$ref": "#/definitions/id" },
+        "context": { "$ref": "#/definitions/context" },
+        "startMs": { "$ref": "#/definitions/ms" },
+        "endMs": { "$ref": "#/definitions/ms" },
+        "metrics": { "$ref": "#/definitions/metrics" },
+        "sourceRefs": { "type": "array", "maxItems": 32, "items": { "$ref": "#/definitions/ref" } },
+        "label": { "$ref": "#/definitions/shortText" },
+        "data": {
+          "type": "object", "maxProperties": 32,
+          "propertyNames": { "$ref": "#/definitions/id" },
+          "additionalProperties": { "$ref": "#/definitions/scalar" }
+        }
+      },
+      "dependencies": { "endMs": ["startMs"] }
+    },
+    "coverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sourceId", "adapterVersion", "status", "scope", "observedCount", "reasons"],
+      "properties": {
+        "sourceId": { "$ref": "#/definitions/id" },
+        "adapterVersion": { "$ref": "#/definitions/shortText" },
+        "status": { "enum": ["complete", "partial", "unavailable", "not-applicable"] },
+        "scope": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "documentId": { "$ref": "#/definitions/id" },
+            "targetId": { "$ref": "#/definitions/id" },
+            "threadId": { "$ref": "#/definitions/id" }
+          }
+        },
+        "interval": {
+          "type": "object", "additionalProperties": false,
+          "required": ["startMs", "endMs", "clockId"],
+          "properties": {
+            "startMs": { "$ref": "#/definitions/ms" },
+            "endMs": { "$ref": "#/definitions/ms" },
+            "clockId": { "$ref": "#/definitions/id" }
+          }
+        },
+        "observedCount": { "$ref": "#/definitions/count" },
+        "droppedCount": { "$ref": "#/definitions/count" },
+        "pendingCount": { "$ref": "#/definitions/count" },
+        "limits": {
+          "type": "object", "maxProperties": 32,
+          "propertyNames": { "$ref": "#/definitions/id" },
+          "additionalProperties": { "$ref": "#/definitions/scalar" }
+        },
+        "reasons": { "$ref": "#/definitions/strings" }
+      }
+    },
+    "clock": {
+      "type": "object", "additionalProperties": false,
+      "required": ["clockId", "nativeUnit", "status", "method"],
+      "properties": {
+        "clockId": { "$ref": "#/definitions/id" },
+        "nativeUnit": { "enum": ["ns", "us", "ms", "s"] },
+        "timeOrigin": { "type": ["number", "null"] },
+        "captureStartNative": { "type": ["string", "number"], "maxLength": 64 },
+        "status": { "enum": ["verified", "unverified"] },
+        "method": { "$ref": "#/definitions/shortText" },
+        "referenceClockId": { "$ref": "#/definitions/id" },
+        "offsetMs": { "$ref": "#/definitions/ms" },
+        "uncertaintyMs": { "type": "number", "minimum": 0 }
+      },
+      "dependencies": { "referenceClockId": ["offsetMs", "uncertaintyMs"], "offsetMs": ["referenceClockId"] }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "ruleId", "ruleVersion", "category", "assessment", "severity", "summary", "evidence", "missingEvidence", "suggestedChecks"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "ruleId": { "$ref": "#/definitions/id" },
+        "ruleVersion": { "$ref": "#/definitions/shortText" },
+        "category": { "enum": ["responsiveness", "cpu", "rendering", "network", "runtime", "application"] },
+        "assessment": { "enum": ["observed", "candidate", "verified", "inconclusive"] },
+        "severity": { "enum": ["info", "warning", "critical"] },
+        "summary": { "$ref": "#/definitions/shortText" },
+        "evidence": { "type": "array", "maxItems": 64, "items": { "$ref": "#/definitions/ref" } },
+        "missingEvidence": { "$ref": "#/definitions/strings" },
+        "suggestedChecks": { "$ref": "#/definitions/strings" },
+        "verificationId": { "$ref": "#/definitions/id" }
+      },
+      "if": { "properties": { "assessment": { "const": "verified" } }, "required": ["assessment"] },
+      "then": { "required": ["verificationId"] }
+    },
+    "report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "analyzerVersion", "rulesetHash", "configurationHash", "runId", "status", "metrics", "findings", "coverage", "artifactIds", "limitations"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "analyzerVersion": { "$ref": "#/definitions/shortText" },
+        "rulesetHash": { "$ref": "#/definitions/id" },
+        "configurationHash": { "$ref": "#/definitions/id" },
+        "runId": { "$ref": "#/definitions/id" },
+        "status": { "enum": ["complete", "partial", "failed"] },
+        "metrics": { "$ref": "#/definitions/metrics" },
+        "findings": { "type": "array", "maxItems": 256, "items": { "$ref": "#/definitions/finding" } },
+        "coverage": { "type": "array", "maxItems": 256, "items": { "$ref": "#/definitions/coverage" } },
+        "artifactIds": { "type": "array", "maxItems": 128, "items": { "$ref": "#/definitions/id" } },
+        "limitations": { "$ref": "#/definitions/strings" },
+        "rules": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["ruleId", "outcome", "coverage"],
+            "properties": {
+              "ruleId": { "$ref": "#/definitions/id" },
+              "outcome": { "enum": ["match", "no-match", "inconclusive", "not-applicable"] },
+              "coverage": { "enum": ["complete", "partial", "unavailable", "not-applicable"] }
+            }
+          }
+        },
+        "semanticHash": { "$ref": "#/definitions/id" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "render-loop-allocation": {
+    "file": "frame.js",
+    "positive": {"3": "Array allocated in scheduled callback", "4": "Object allocated in scheduled callback"},
+    "negative": {"1": "Preallocated and reused", "10": "Same-named method on an unrelated scheduler"}
+  },
+  "webgl-sync-readback": {
+    "file": "canvas.ts",
+    "positive": {"5": "Direct context", "6": "Single const alias", "12": "Canvas 2D pixel readback"},
+    "negative": {"8": "Unrelated receiver", "7": "Method definition without a call"},
+    "unknown": {"10": "Parameter origin unresolved", "14": "Alias chain exceeds modeled depth"}
+  },
+  "layout-read-after-write": {
+    "file": "panel.ts",
+    "positive": {"5": "Local style write followed by height read", "7": "Class write followed by bounding rect read"},
+    "negative": {"9": "Read is on a different receiver", "10": "Read precedes the next write"}
+  },
+  "listener-lifecycle": {
+    "file": "panel.ts",
+    "positive": {"17": "Unpaired resize registration", "18": "Unpaired scroll registration with capture"},
+    "negative": {"19": "One-shot listener", "20": "Matching removal on the same target"}
+  }
+}

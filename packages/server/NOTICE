@@ -1,0 +1,13 @@
+Agentic Debugger is available under the MIT license in LICENSE.
+
+Runtime dependencies are installed through npm and retain their own license files.
+The MCP TypeScript SDK and AJV use MIT. Chrome DevTools MCP and Puppeteer Core
+use Apache-2.0. CSV Parse, Trace Mapping and Zod use MIT. Stream JSON uses BSD-3-Clause.
+
+Perfetto Trace Processor is an optional external native program from the official
+Perfetto project and uses Apache-2.0. Chrome is a separately installed application.
+
+https://github.com/modelcontextprotocol/typescript-sdk
+https://github.com/ChromeDevTools/chrome-devtools-mcp
+https://github.com/puppeteer/puppeteer
+https://github.com/google/perfetto

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "studies": [
+    {
+      "id": "R2/AD-24",
+      "protocol": "protocol.md",
+      "runner": "run.mjs",
+      "unrunScope": ["held-out live same-model product comparison", "live cross-model descriptive comparison", "independently verified patches"],
+      "providerAccess": { "Codex CLI": "owner-authorized authenticated local client", "DeepSeek/OpenCode": "not verified for this study", "Qwen local": "serving endpoint, quantization and request usage unavailable for this study" }
+    },
+    {
+      "id": "R6",
+      "partialEvidence": "../../docs/coverage/upstream-contracts.md",
+      "unrunScope": ["C01-C38 matched telemetry-completeness comparison across all declared capture modes", "held-out coverage recall and false attribution study"]
+    },
+    {
+      "id": "R10",
+      "unrunScope": ["same-model randomized A/B/C delegation controls", "independent adversarial review cost and verified fixes"],
+      "reason": "Comparable deterministic workflows, fixed evidence and held-out task budgets are prerequisites"
+    },
+    {
+      "id": "R11",
+      "unrunScope": ["same-model text methodology versus script-first using equal budgets", "actual token and verified-fix deltas"],
+      "reason": "Held-out workflow tasks and matched live harness executions are outstanding"
+    },
+    {
+      "id": "R12",
+      "partialEvidence": "../AD-22/result-win-x64.json",
+      "unrunScope": ["matched journal versus no-journal study across models and harnesses", "context, duplication and usage under equal live budgets"],
+      "reason": "AD-22 measured a controlled process restart with real MCP and immutable attempt recovery"
+    }
+  ]
+}

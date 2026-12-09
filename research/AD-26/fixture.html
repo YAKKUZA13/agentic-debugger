@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Document lifecycle</title>
+<button id="start">Start</button><button id="finish">Finish</button><output id="result">Ready</output>
+<script type="module">
+const query = new URLSearchParams(location.search);
+const test = query.get('case');
+const result = document.querySelector('#result');
+const startButton = document.querySelector('#start');
+const finishButton = document.querySelector('#finish');
+
+function longTask() {
+  const until = performance.now() + 85;
+  while (performance.now() < until) { /* known long task */ }
+}
+
+function gate(phase, detail = '') {
+  return fetch(`/gate/${test}/${phase}${detail}`).then(response => response.json());
+}
+
+function popState(action) {
+  const completed = new Promise(resolve => addEventListener('popstate', resolve, { once: true }));
+  action();
+  return completed;
+}
+
+async function changeRoute() {
+  for (let index = 1; index <= 100; index++) {
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    history.replaceState(null, '', `#map=${index}`);
+  }
+  if (location.hash !== '#map=100') throw new Error('100th history update was not applied');
+  history.pushState({ variant: 1 }, '', '#pushed');
+  location.hash = '#native';
+  await popState(() => history.back());
+  if (location.hash !== '#pushed') throw new Error('back did not restore the pushState entry');
+  await popState(() => history.forward());
+  if (location.hash !== '#native') throw new Error('forward did not restore the hash entry');
+}
+
+async function changeIframe() {
+  const frame = document.createElement('iframe');
+  const loaded = () => new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+  frame.src = '/frame';
+  document.body.append(frame);
+  await loaded();
+  const next = loaded();
+  const url = new URL('/frame', location.href);
+  url.hostname = 'localhost';
+  frame.src = url;
+  await next;
+}
+
+async function changeWorker() {
+  const worker = new Worker('/worker.js');
+  const replied = new Promise((resolve, reject) => {
+    worker.addEventListener('message', resolve, { once: true });
+    worker.addEventListener('error', reject, { once: true });
+  });
+  try { await replied; }
+  finally { worker.terminate(); }
+}
+
+async function enterDocument() {
+  await gate('after');
+  result.textContent = 'Finish available';
+}
+
+finishButton.addEventListener('click', () => {
+  longTask();
+  result.textContent = 'Done';
+});
+
+startButton.addEventListener('click', async () => {
+  startButton.disabled = true;
+  longTask();
+  await gate('before');
+  if (test === 'route') await changeRoute();
+  if (test === 'iframe') await changeIframe();
+  if (test === 'worker') await changeWorker();
+  if (test === 'cross-document' || test === 'bfcache') {
+    if (test === 'bfcache') sessionStorage.setItem('agentic-back', '1');
+    location.assign(`/second?case=${test}`);
+    return;
+  }
+  if (test === 'reload') {
+    sessionStorage.setItem('agentic-reload', '1');
+    location.reload();
+    return;
+  }
+  if (test === 'managed-reload') {
+    sessionStorage.setItem('agentic-reload', '1');
+    result.textContent = 'Reload available';
+    return;
+  }
+  await enterDocument();
+});
+
+if (test === 'cross-document' && location.pathname === '/second') await enterDocument();
+if (['reload', 'managed-reload'].includes(test) && sessionStorage.getItem('agentic-reload') === '1') {
+  sessionStorage.removeItem('agentic-reload');
+  await enterDocument();
+}
+if (test === 'bfcache' && location.pathname === '/second') {
+  await gate('transit');
+  history.back();
+}
+if (test === 'bfcache' && location.pathname === '/') {
+  addEventListener('pageshow', async event => {
+    if (sessionStorage.getItem('agentic-back') !== '1') return;
+    sessionStorage.removeItem('agentic-back');
+    await gate('after', `?persisted=${event.persisted}`);
+    result.textContent = 'Finish available';
+  });
+}
+</script>

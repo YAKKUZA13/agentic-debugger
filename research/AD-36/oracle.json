@@ -1,0 +1,25 @@
+{
+  "expected": [
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 5 },
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 6 },
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 11 },
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 15 },
+    { "rule": "webgl-sync-readback", "file": "readback-controls.js", "line": 5 },
+    { "rule": "webgl-sync-readback", "file": "readback.mts", "line": 4 },
+    { "rule": "webgl-sync-readback", "file": "readback.mts", "line": 6 }
+  ],
+  "negativeControls": [
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 2, "reason": "Outside a loop" },
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 7, "reason": "Nested function body" },
+    { "rule": "allocation-in-loop", "file": "loops.mjs", "line": 10, "reason": "Loop initializer" },
+    { "rule": "webgl-sync-readback", "file": "readback-controls.js", "line": 3, "reason": "Canvas 2D operation" },
+    { "rule": "webgl-sync-readback", "file": "readback-controls.js", "line": 6, "reason": "Unknown receiver" },
+    { "rule": "webgl-sync-readback", "file": "readback.mts", "line": 11, "reason": "Shadowed fake receiver" }
+  ],
+  "outOfScopeControls": [
+    { "rule": "webgl-sync-readback", "file": "readback-controls.js", "line": 8, "reason": "Mutable alias" },
+    { "rule": "webgl-sync-readback", "file": "readback-controls.js", "line": 9, "reason": "Computed method access" },
+    { "rule": "webgl-sync-readback", "file": "readback.mts", "line": 8, "reason": "Two aliases" },
+    { "rule": "webgl-sync-readback", "file": "readback.mts", "line": 16, "reason": "Typed parameter without local origin" }
+  ]
+}

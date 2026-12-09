@@ -1,0 +1,420 @@
+[
+  {
+    "id": "mapped-wait",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      },
+      {
+        "id": "trace",
+        "known": true,
+        "reference": "doc",
+        "offset": 10,
+        "uncertainty": 1
+      }
+    ],
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        10,
+        70,
+        "doc",
+        "target-A",
+        "doc-A",
+        null,
+        45
+      ],
+      [
+        "blocking-trace",
+        "task",
+        "chrome-trace",
+        5,
+        26,
+        "trace",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "source-independent",
+        "network",
+        "network",
+        11,
+        20,
+        "doc",
+        "target-A",
+        "doc-A",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "other-target",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      }
+    ],
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        10,
+        60,
+        "doc",
+        "target-A",
+        "doc-A",
+        null,
+        30
+      ],
+      [
+        "other-page",
+        "task",
+        "chrome-trace",
+        11,
+        40,
+        "doc",
+        "target-B",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "other-navigation",
+        "task",
+        "long-task",
+        11,
+        40,
+        "doc",
+        "target-A",
+        "doc-B",
+        "thread-A"
+      ]
+    ]
+  },
+  {
+    "id": "missing-clock",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      },
+      {
+        "id": "trace",
+        "known": false
+      }
+    ],
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        10,
+        60,
+        "doc",
+        "target-A",
+        "doc-A",
+        null,
+        30
+      ],
+      [
+        "unmapped-task",
+        "task",
+        "chrome-trace",
+        11,
+        40,
+        "trace",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ]
+    ]
+  },
+  {
+    "id": "nested-slices",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      }
+    ],
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        10,
+        60,
+        "doc",
+        "target-A",
+        "doc-A",
+        null,
+        45
+      ],
+      [
+        "parent",
+        "task",
+        "chrome-trace",
+        12,
+        42,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "nested",
+        "task",
+        "chrome-trace",
+        15,
+        30,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "alternate-source",
+        "task",
+        "long-task",
+        12,
+        42,
+        "doc",
+        "target-A",
+        "doc-A",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "gc-layout",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      },
+      {
+        "id": "trace",
+        "known": true,
+        "reference": "doc",
+        "offset": 5,
+        "uncertainty": 1
+      }
+    ],
+    "rows": [
+      [
+        "frame",
+        "frame",
+        "browser-loaf",
+        40,
+        75,
+        "doc",
+        "target-A",
+        "doc-A",
+        null
+      ],
+      [
+        "gc",
+        "task",
+        "perfetto-gc",
+        40,
+        49,
+        "trace",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "layout",
+        "layout",
+        "perfetto-layout",
+        45,
+        52,
+        "trace",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "cpu-profile",
+        "cpu-sample-group",
+        "cdp-cpu",
+        10,
+        90,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ]
+    ]
+  },
+  {
+    "id": "uncertain-clock",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      },
+      {
+        "id": "trace",
+        "known": true,
+        "reference": "doc",
+        "offset": 0,
+        "uncertainty": 3
+      }
+    ],
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        10,
+        65,
+        "doc",
+        "target-A",
+        "doc-A",
+        null,
+        20
+      ],
+      [
+        "barely-touching",
+        "task",
+        "long-task",
+        29,
+        34,
+        "trace",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ]
+    ]
+  },
+  {
+    "id": "independent-c28",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      }
+    ],
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        5,
+        80,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A",
+        15
+      ],
+      [
+        "disjoint",
+        "task",
+        "chrome-trace",
+        30,
+        40,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "other-thread",
+        "task",
+        "chrome-trace",
+        6,
+        15,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-B"
+      ],
+      [
+        "network",
+        "network",
+        "network",
+        10,
+        50,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "cpu",
+        "cpu-sample-group",
+        "cdp-cpu",
+        10,
+        50,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "heap-object",
+        "mark",
+        "heap-snapshot",
+        10,
+        50,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ],
+      [
+        "stale-object",
+        "mark",
+        "heap-snapshot",
+        10,
+        50,
+        "doc",
+        "target-A",
+        "doc-B",
+        "thread-A"
+      ]
+    ]
+  },
+  {
+    "id": "partial-source",
+    "clocks": [
+      {
+        "id": "doc",
+        "known": true
+      }
+    ],
+    "partialSource": "long-task",
+    "rows": [
+      [
+        "interaction",
+        "interaction",
+        "event-timing",
+        10,
+        70,
+        "doc",
+        "target-A",
+        "doc-A",
+        null,
+        45
+      ],
+      [
+        "partial-task",
+        "task",
+        "long-task",
+        15,
+        30,
+        "doc",
+        "target-A",
+        "doc-A",
+        "thread-A"
+      ]
+    ]
+  }
+]

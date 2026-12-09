@@ -1,0 +1,29 @@
+{
+  "name": "agentic-browser-debugger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Structured browser diagnostics for developers and AI agents, with optional WebMCP access.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["debugging", "observability", "browser", "webmcp", "performance", "agents"],
+  "files": ["dist", "docs/research.md", "docs/browser-recorder.md", "examples/operation-report.mjs"],
+  "workspaces": ["packages/server"],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run build --workspace @yakkuza13/agentic-debugger && node --test \"test/**/*.test.mjs\" \"packages/server/test/**/*.test.mjs\" \"research/**/*.test.mjs\"",
+    "demo": "npm run build && node scripts/serve.mjs",
+    "verify:consumer": "npm run build && node scripts/verify-consumer.mjs",
+    "verify:mcp": "node scripts/verify-mcp-consumer.mjs",
+    "verify:b5": "node research/B5/run.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "typescript": "6.0.3"
+  }
+}

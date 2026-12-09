@@ -1,0 +1,23 @@
+# METRIC-VERIFY · AD-40 / AD-11 / AD-27
+
+Implemented §4 METRIC-VERIFY against (archived privately), including CONTRACTS, BUILD-IDENTITY, NET-COVERAGE, FRAME-METRICS and PHASE-METRICS on top of the AD-36–38 base.
+
+Registration now checks metric IDs, versions, units, capture profiles and scenario requirements before saving criteria. The criteria hash binds the metric definition digests, functional assertion IDs and typed phase layout. Existing network, CPU, frame and typed duration reducers remain in the scoped comparison path. `scenario.duration.median` remains a historical per-run elapsed value. Series medians are computed from eligible per-run values.
+
+The registry adds target exception counts over the action and settle window, and main-document Long Task count, total and max at 50 ms. Event Timing groups positive interaction IDs and uses each group's longest observed entry for duration, input delay, processing and estimated presentation delay. It covers entries observable at the 16 ms threshold with 8 ms rounding. The window is the single-document observer capture. Mapping Event Timing to typed scenario phase IDs is open because those phases use a different clock. Missing or clipped windows and sample loss cannot produce measured zero.
+
+Comparison retains every attempt with source eligibility, inclusion and ordered-pair exclusion reasons. Verification retains functional, metric and build checks. Any demonstrated mandatory failure yields FAIL. With no demonstrated failure, missing required evidence yields INCONCLUSIVE. PASS requires every mandatory check. The verification resource reads the sealed JSON and renders Markdown from it. The Markdown includes the verification content ID. Unregistered v1 and v2 comparisons retain their existing weaker evidence contracts.
+
+| Gate | Actual verification and remaining acceptance |
+| --- | --- |
+| VERIFY-01 | Catalog inventory and schema checks passed. Unsupported IDs or versions, legacy duration alias, wrong unit, and incompatible CPU, frame and phase plans were refused before store mutation. Historical report and comparison controls passed. Browser prerequisites are reported by capabilities and enforced when connecting. Registration can still save a compatible contract on a host without Chrome, and native observer availability is established during capture. |
+| VERIFY-02 | C33 offline fixture replay reproduced 92 → 74 ms and unavailable CPU. C34 reproduced 59.8 → 57.9 ms, a 3.177% decrease against a 5% requirement, and retained its separate warmup values and historical native INCONCLUSIVE. Both controls use approved local fixtures. |
+| VERIFY-03 | Local partial-run fixtures showed independent runtime, Long Task, Event Timing, phase, frame and network eligibility. Missing network or CPU evidence remained unavailable. Functional and metric failure precedence passed. Live failure of Perfetto or the trace stream is open because Chrome and Perfetto are absent. |
+| VERIFY-04 | The deterministic frame oracle exercised 5+5 attempts and native PASS, FAIL and INCONCLUSIVE. map application and the live 5+5 browser series remain open. |
+| VERIFY-05 | Stdio verified build-bound synthetic phase and scenario duration with pending network. A separate registered CPU-profile fixture series also passed, with a 30% decrease in synthetic active-sample weight. Live floor-plan application and measured build comparability remain open. |
+| VERIFY-06 | Coverage tests exercised wrong unit, method, clock, window, phase layout, loss and insufficient samples. Build, arm and criteria controls, reservation order, duplicate attempts and post-capture amendment refusal passed. Restart replay confirmed the JSON content ID and matching Markdown. |
+| VERIFY-07 | An independent stdio client registered criteria, compared, verified and reopened the same criteria and verification resources after restart. Compact output retained every check. Attempts were seeded through the local fixture store, leaving the full tool-only browser capture sequence open. |
+
+Existing campaign and research regressions exercised budget enforcement, circuit behavior, interrupted reservations, process restart, duplicate prevention and independent verification. Live readiness failure and post-remediation capture remain open. Offline `doctor` reported Chrome and Perfetto missing and pinned DevTools MCP 1.14.0 available. The approved inputs contained neither map application nor floor-plan application worktrees.
+
+Final `npm test` on Node 24.23.0 exited 0 with 150 passed and two opt-in live Chrome tests skipped. An earlier run caught a stale generated measurement schema. The checked-in schema was synchronized and its parity test passed on rerun. `git diff --check` passed. Changes are unstaged.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Supply · Catalog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">{"imports":{"agentic-browser-debugger":"/sdk/index.js"}}</script>
+  <script type="module" src="/catalog.mjs"></script>
+</head>
+<body>
+  <header class="top"><span>Field Supply</span><strong>Stock catalog</strong></header>
+  <main>
+    <section class="catalog" aria-labelledby="page-title">
+      <h1 id="page-title">Find a part.</h1>
+      <form id="search">
+        <label for="items-query">Name or stock code</label>
+        <div class="search-row">
+          <input id="items-query" name="q" type="search" placeholder="Try bracket or F-104">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p class="status" id="catalog-status" role="status">Loading catalog…</p>
+      <ul class="items" id="items" aria-label="Search results"></ul>
+    </section>
+    <aside id="diagnostics" aria-labelledby="diagnostics-title" hidden>
+      <h2 id="diagnostics-title">Request trace</h2>
+      <label for="scenario">Test scenario</label>
+      <select id="scenario">
+        <option value="normal">Normal</option>
+        <option value="network">Slow server response</option>
+        <option value="render">Busy renderer</option>
+      </select>
+      <ol id="spans" aria-label="Operation timing"></ol>
+      <details>
+        <summary>Diagnostic JSON</summary>
+        <button id="refresh" type="button">Refresh report</button>
+        <pre id="report" tabindex="0" aria-label="Diagnostic report"></pre>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>

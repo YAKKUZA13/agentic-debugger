@@ -1,0 +1,417 @@
+{
+  "detailed": {
+    "verdict": {
+      "acceptanceStatus": "fail",
+      "checks": [
+        {
+          "criterionId": "functional",
+          "evidenceRefs": [
+            "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+            "run-e754751f-e831-4a80-b1d5-e5f9272cefb6"
+          ],
+          "status": "fail"
+        },
+        {
+          "criterion": "metric",
+          "criterionId": "network-decrease",
+          "evidenceRefs": [],
+          "metricId": "network.duration.max",
+          "operator": "decreaseByAtLeast",
+          "reason": "Runs are not comparable",
+          "status": "inconclusive",
+          "unit": "ratio",
+          "value": 0.05
+        },
+        {
+          "criterion": "metric",
+          "criterionId": "cpu-bound",
+          "evidenceRefs": [],
+          "metricId": "cpu.sample.weight",
+          "operator": "lte",
+          "reason": "Runs are not comparable",
+          "status": "inconclusive",
+          "unit": "ms",
+          "value": 400
+        }
+      ],
+      "comparisonId": "comparison-65ea04ebe8f7042475ae6042807291df393fe19ff829216df5794bdf16a182f7",
+      "criteriaHash": "5d89165aa90932967e7e14051ae548b74b6efb06cc6cb13f684195f773483b0c",
+      "criteriaId": "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+      "experimentId": "experiment-58fcdcd7-8b82-4056-846f-45158b9bce00",
+      "limitations": [
+        "Some attempts lack passing functional assertions"
+      ],
+      "nativeVerificationStatus": "fail",
+      "runIds": [
+        "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+        "run-e754751f-e831-4a80-b1d5-e5f9272cefb6"
+      ],
+      "schemaVersion": 2,
+      "status": "fail",
+      "markdown": "# Registered experiment verification\n\nAcceptance **fail**\n\n- Native verification **fail**\n- Experiment experiment-58fcdcd7-8b82-4056-846f-45158b9bce00\n- Criteria criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c (SHA-256 5d89165aa90932967e7e14051ae548b74b6efb06cc6cb13f684195f773483b0c)\n- Comparison comparison-65ea04ebe8f7042475ae6042807291df393fe19ff829216df5794bdf16a182f7\n\n- functional **fail**\n- network-decrease **inconclusive**\n- cpu-bound **inconclusive**\n"
+    },
+    "comparison": {
+      "baselineRunIds": [
+        "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b"
+      ],
+      "comparability": {
+        "reasons": [
+          "Some attempts lack passing functional assertions"
+        ],
+        "status": "inconclusive"
+      },
+      "counts": {
+        "baseline": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 0,
+          "functionalInconclusive": 0,
+          "functionalPass": 1,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        },
+        "current": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 1,
+          "functionalInconclusive": 0,
+          "functionalPass": 0,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        }
+      },
+      "criteriaHash": "5d89165aa90932967e7e14051ae548b74b6efb06cc6cb13f684195f773483b0c",
+      "criteriaRef": "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+      "currentRunIds": [
+        "run-e754751f-e831-4a80-b1d5-e5f9272cefb6"
+      ],
+      "experimentId": "experiment-58fcdcd7-8b82-4056-846f-45158b9bce00",
+      "matching": {
+        "maxExcludedPerArm": 0,
+        "pairing": "unpaired"
+      },
+      "metrics": {
+        "cpu.sample.weight": {
+          "baseline": {
+            "attempts": [
+              {
+                "definitionVersion": "1",
+                "eligibility": "unavailable",
+                "evidenceRefs": [],
+                "limitations": [],
+                "metricId": "cpu.sample.weight",
+                "reasons": [
+                  "REQUIRED_SOURCE_UNAVAILABLE"
+                ],
+                "requiredSources": [
+                  "cdp-cpu"
+                ],
+                "runId": "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+                "sourceCoverageRefs": [],
+                "sourceRefs": [
+                  {
+                    "artifactId": "artifact-279e167d8a61013150b5e5f2675c54f351602a8b96998415137e3f0cded2e3e8"
+                  }
+                ],
+                "unit": "ms"
+              }
+            ],
+            "n": 0,
+            "values": []
+          },
+          "current": {
+            "attempts": [
+              {
+                "definitionVersion": "1",
+                "eligibility": "ineligible",
+                "evidenceRefs": [],
+                "limitations": [],
+                "metricId": "cpu.sample.weight",
+                "reasons": [
+                  "WORKLOAD_OR_ASSERTION_FAILED"
+                ],
+                "requiredSources": [
+                  "cdp-cpu"
+                ],
+                "runId": "run-e754751f-e831-4a80-b1d5-e5f9272cefb6",
+                "sourceCoverageRefs": [],
+                "sourceRefs": [],
+                "unit": "ms"
+              }
+            ],
+            "n": 0,
+            "values": []
+          },
+          "direction": "lower-is-better",
+          "excluded": {
+            "baseline": 1,
+            "current": 1
+          },
+          "reason": "Runs are not comparable",
+          "status": "unavailable"
+        },
+        "network.duration.max": {
+          "baseline": {
+            "attempts": [
+              {
+                "captureFingerprint": "capture-a7d2e684062edd2e1e00fb14569b0f33c890da98a8172fb8a4044d97c0a92b07",
+                "definitionVersion": "1",
+                "eligibility": "eligible",
+                "estimator": "max:cdp-request-to-loading-finished",
+                "evidenceRefs": [
+                  {
+                    "artifactId": "artifact-279e167d8a61013150b5e5f2675c54f351602a8b96998415137e3f0cded2e3e8",
+                    "observationId": "c34-network-fixture"
+                  }
+                ],
+                "limitations": [
+                  "CDP target scope only"
+                ],
+                "method": "max:cdp-request-to-loading-finished",
+                "metricId": "network.duration.max",
+                "quality": "derived",
+                "reasons": [],
+                "requiredSources": [
+                  "network"
+                ],
+                "runId": "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+                "sampleCount": 1,
+                "scope": {
+                  "clockId": "cdp-network",
+                  "runId": "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+                  "targetId": "c34-fixture-target"
+                },
+                "sourceCoverageRefs": [
+                  {
+                    "artifactId": "artifact-279e167d8a61013150b5e5f2675c54f351602a8b96998415137e3f0cded2e3e8",
+                    "sourceId": "network"
+                  }
+                ],
+                "sourceRefs": [
+                  {
+                    "artifactId": "artifact-279e167d8a61013150b5e5f2675c54f351602a8b96998415137e3f0cded2e3e8"
+                  }
+                ],
+                "unit": "ms",
+                "value": 100,
+                "windowId": "window-4bde188015117e645db93f908faa351145ae53969873fa2d8be93594cc7926c0"
+              }
+            ],
+            "max": 100,
+            "median": 100,
+            "min": 100,
+            "n": 1,
+            "values": [
+              100
+            ]
+          },
+          "current": {
+            "attempts": [
+              {
+                "definitionVersion": "1",
+                "eligibility": "ineligible",
+                "evidenceRefs": [],
+                "limitations": [],
+                "metricId": "network.duration.max",
+                "reasons": [
+                  "WORKLOAD_OR_ASSERTION_FAILED"
+                ],
+                "requiredSources": [
+                  "network"
+                ],
+                "runId": "run-e754751f-e831-4a80-b1d5-e5f9272cefb6",
+                "sourceCoverageRefs": [],
+                "sourceRefs": [],
+                "unit": "ms"
+              }
+            ],
+            "n": 0,
+            "values": []
+          },
+          "direction": "lower-is-better",
+          "excluded": {
+            "baseline": 0,
+            "current": 1
+          },
+          "reason": "Runs are not comparable",
+          "status": "unavailable"
+        }
+      },
+      "scenarioHash": "112586ee5fe0927d1494c453d19c9eb3127a756aed7dd25893aef6b74d193436",
+      "schemaVersion": 2
+    },
+    "references": [
+      "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+      "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+      "run-e754751f-e831-4a80-b1d5-e5f9272cefb6",
+      "comparison-65ea04ebe8f7042475ae6042807291df393fe19ff829216df5794bdf16a182f7",
+      "verification-39126af91408b29ddb9b7e23af40cbba82cf49fee2de97013440c9ac93f03f25"
+    ]
+  },
+  "aggregated": {
+    "verdict": {
+      "schemaVersion": 2,
+      "status": "fail",
+      "acceptanceStatus": "fail",
+      "nativeVerificationStatus": "fail",
+      "criteriaId": "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+      "criteriaHash": "5d89165aa90932967e7e14051ae548b74b6efb06cc6cb13f684195f773483b0c",
+      "experimentId": "experiment-58fcdcd7-8b82-4056-846f-45158b9bce00",
+      "comparisonId": "comparison-65ea04ebe8f7042475ae6042807291df393fe19ff829216df5794bdf16a182f7",
+      "runIds": [
+        "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+        "run-e754751f-e831-4a80-b1d5-e5f9272cefb6"
+      ],
+      "checks": [
+        {
+          "criterionId": "functional",
+          "status": "fail",
+          "evidenceRefs": [
+            "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b"
+          ],
+          "evidenceRefCount": 2
+        },
+        {
+          "criterionId": "network-decrease",
+          "criterion": "metric",
+          "metricId": "network.duration.max",
+          "status": "inconclusive",
+          "unit": "ratio",
+          "reason": "Runs are not comparable",
+          "evidenceRefs": [],
+          "evidenceRefCount": 0
+        },
+        {
+          "criterionId": "cpu-bound",
+          "criterion": "metric",
+          "metricId": "cpu.sample.weight",
+          "status": "inconclusive",
+          "unit": "ms",
+          "reason": "Runs are not comparable",
+          "evidenceRefs": [],
+          "evidenceRefCount": 0
+        }
+      ],
+      "limitations": [
+        "Some attempts lack passing functional assertions"
+      ],
+      "limitationCount": 1,
+      "detailSections": [
+        "checks"
+      ]
+    },
+    "comparison": {
+      "schemaVersion": 2,
+      "criteriaRef": "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+      "criteriaHash": "5d89165aa90932967e7e14051ae548b74b6efb06cc6cb13f684195f773483b0c",
+      "experimentId": "experiment-58fcdcd7-8b82-4056-846f-45158b9bce00",
+      "scenarioHash": "112586ee5fe0927d1494c453d19c9eb3127a756aed7dd25893aef6b74d193436",
+      "baselineRunIds": [
+        "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b"
+      ],
+      "currentRunIds": [
+        "run-e754751f-e831-4a80-b1d5-e5f9272cefb6"
+      ],
+      "counts": {
+        "baseline": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 0,
+          "functionalInconclusive": 0,
+          "functionalPass": 1,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        },
+        "current": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 1,
+          "functionalInconclusive": 0,
+          "functionalPass": 0,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        }
+      },
+      "comparability": {
+        "status": "inconclusive",
+        "reasons": [
+          "Some attempts lack passing functional assertions"
+        ]
+      },
+      "matching": {
+        "maxExcludedPerArm": 0,
+        "pairing": "unpaired"
+      },
+      "metrics": {
+        "cpu.sample.weight": {
+          "status": "unavailable",
+          "reason": "Runs are not comparable",
+          "excluded": {
+            "baseline": 1,
+            "current": 1
+          },
+          "baseline": {
+            "n": 0
+          },
+          "current": {
+            "n": 0
+          }
+        },
+        "network.duration.max": {
+          "status": "unavailable",
+          "reason": "Runs are not comparable",
+          "excluded": {
+            "baseline": 0,
+            "current": 1
+          },
+          "baseline": {
+            "n": 1,
+            "median": 100
+          },
+          "current": {
+            "n": 0
+          }
+        }
+      },
+      "omittedMetrics": 0,
+      "detailSections": [
+        "metrics",
+        "metricId+arm"
+      ]
+    },
+    "references": [
+      "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+      "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+      "run-e754751f-e831-4a80-b1d5-e5f9272cefb6",
+      "comparison-65ea04ebe8f7042475ae6042807291df393fe19ff829216df5794bdf16a182f7",
+      "verification-39126af91408b29ddb9b7e23af40cbba82cf49fee2de97013440c9ac93f03f25"
+    ]
+  },
+  "references": [
+    "criteria-ca4e479717e196d37146fd4a281e782314e3c8168de62271a083cd1360b5043c",
+    "run-5c7867b0-3c33-4fa6-a89f-4653b4152c1b",
+    "run-e754751f-e831-4a80-b1d5-e5f9272cefb6",
+    "comparison-65ea04ebe8f7042475ae6042807291df393fe19ff829216df5794bdf16a182f7",
+    "verification-39126af91408b29ddb9b7e23af40cbba82cf49fee2de97013440c9ac93f03f25"
+  ],
+  "oracle": {
+    "networkEligible": false,
+    "networkCheck": "inconclusive",
+    "functionalCheck": "fail",
+    "overall": "fail",
+    "cpuVerified": false,
+    "causalityVerified": false
+  }
+}

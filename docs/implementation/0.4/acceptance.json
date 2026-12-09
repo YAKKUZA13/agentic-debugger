@@ -1,0 +1,305 @@
+{
+  "sourceCommit": null,
+  "sourceTree": null,
+  "lockfileSha256": "a9933b8f9380c4fdf31847571a587e737301935fa05f9d99bb384562645a9043",
+  "decision": "development-package-only",
+  "liveFollowUp": {
+    "report": "LIVE-ACCEPTANCE.md",
+    "baseCommit": null,
+    "includesWorkingTreeChanges": true,
+    "decision": "development-package-only",
+    "archive": {
+      "filename": "yakkuza13-agentic-debugger-0.3.0-dev.0.tgz",
+      "version": "0.3.0-dev.0",
+      "bytes": 206699,
+      "sha256": "2d94747255fb6ebd434d018ccfea2ae2af67b33690b0c1428e57476caf56954b",
+      "verifiedPlatforms": ["win32-x64", "linux-x64"],
+      "consumerAcceptance": "full"
+    },
+    "gates": {
+      "D-G01": "partial",
+      "D-G02": "pass-declared-page-session-scope",
+      "D-G03": "partial",
+      "D-G04": "partial",
+      "D-G05": "partial",
+      "D-G06": "pass-measured-package-scope",
+      "D-G07": "partial",
+      "D-G08": "partial",
+      "D-G09": "partial",
+      "D-G10": "partial",
+      "D-G11": "partial",
+      "D-G12": "partial"
+    }
+  },
+  "archive": {
+    "filename": "yakkuza13-agentic-debugger-0.3.0-dev.0.tgz",
+    "version": "0.3.0-dev.0",
+    "bytes": 206287,
+    "sha256": "d64e51b26ad6a33cdfdaed0c66f7f7218865db4092a38ad53fa0a6153e22455d",
+    "verifiedPlatform": "linux-x64-offline"
+  },
+  "gates": {
+    "D-G01": {
+      "status": "partial",
+      "tasks": [
+        "D0-INTAKE",
+        "CONTRACTS",
+        "BUILD-IDENTITY"
+      ],
+      "remaining": "External intake reconciliation, ownership approval and live backend contract checks remain open."
+    },
+    "D-G02": {
+      "status": "partial",
+      "tasks": [
+        "NET-COVERAGE"
+      ],
+      "remaining": "Exact R6 HTTP 202 browser replay across applicable profiles and floor-plan application network validation remain open."
+    },
+    "D-G03": {
+      "status": "partial",
+      "tasks": [
+        "FRAME-METRICS",
+        "PHASE-METRICS",
+        "BUILD-IDENTITY",
+        "METRIC-VERIFY"
+      ],
+      "remaining": "Live independent frame, phase and build verification remain open."
+    },
+    "D-G04": {
+      "status": "partial",
+      "tasks": [
+        "TRACE-RELIABILITY"
+      ],
+      "remaining": "Live pinned Chrome/Perfetto series remains open."
+    },
+    "D-G05": {
+      "status": "partial",
+      "tasks": [
+        "HEAP-SCALE",
+        "ALLOC-RECOVERY",
+        "SNAPSHOT-LIFECYCLE",
+        "HEAP-RESOLVE"
+      ],
+      "remaining": "Real large heap, collected allocations and live lifecycle acceptance remain open."
+    },
+    "D-G06": {
+      "status": "partial",
+      "tasks": [
+        "HARNESS-DELIVERY",
+        "FINAL-RELEASE"
+      ],
+      "remaining": "Same-byte Windows and live no-SDK browser, Perfetto, process cleanup and host-specific dispatch remain open."
+    },
+    "D-G07": {
+      "status": "blocked",
+      "tasks": [
+        "OVERHEAD"
+      ],
+      "remaining": "Current exclusive live measurement and full ablations were unavailable."
+    },
+    "D-G08": {
+      "status": "blocked",
+      "tasks": [
+        "MAP-ACCEPTANCE"
+      ],
+      "remaining": "Exact authorized map application projects and workload inputs were unavailable."
+    },
+    "D-G09": {
+      "status": "blocked",
+      "tasks": [
+        "FLOOR-PLAN-ACCEPTANCE"
+      ],
+      "remaining": "Exact authorized floor-plan application builds, model data and original heap artifacts were unavailable."
+    },
+    "D-G10": {
+      "status": "blocked",
+      "tasks": [
+        "QL-SECURITY"
+      ],
+      "remaining": "Pinned audit and independent triage of final release source are missing."
+    },
+    "D-G11": {
+      "status": "partial",
+      "tasks": [
+        "PAGE-CAPABILITIES",
+        "SYMBOLS",
+        "GRAPHICS-WORKER",
+        "APP-ASSERTIONS",
+        "EVIDENCE-JOIN"
+      ],
+      "remaining": "Live sources, Worker profiles, hardware counters and real workload parity remain open."
+    },
+    "D-G12": {
+      "status": "partial",
+      "tasks": [
+        "OVERHEAD",
+        "EVIDENCE-JOIN",
+        "QL-BACKEND",
+        "QL-QUERIES",
+        "QL-CORRELATION",
+        "HOSTED-EVAL",
+        "SUBAGENT-EVAL",
+        "R12",
+        "R2",
+        "R13"
+      ],
+      "remaining": "Matched hosted, cross-host and CodeQL efficiency experiments remain open."
+    }
+  },
+  "tasks": {
+    "D0-INTAKE": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "D0-INTAKE.md"
+    },
+    "CONTRACTS": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "CONTRACTS.md"
+    },
+    "BUILD-IDENTITY": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "BUILD-IDENTITY.md"
+    },
+    "NET-COVERAGE": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "NET-COVERAGE.md"
+    },
+    "FRAME-METRICS": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "FRAME-METRICS.md"
+    },
+    "PHASE-METRICS": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "PHASE-METRICS.md"
+    },
+    "TRACE-RELIABILITY": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "TRACE-RELIABILITY.md"
+    },
+    "HARNESS-DELIVERY": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "HARNESS-DELIVERY.md"
+    },
+    "HEAP-SCALE": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "HEAP-SCALE.md"
+    },
+    "ALLOC-RECOVERY": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "ALLOC-RECOVERY.md"
+    },
+    "SNAPSHOT-LIFECYCLE": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "SNAPSHOT-LIFECYCLE.md"
+    },
+    "HEAP-RESOLVE": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "HEAP-RESOLVE.md"
+    },
+    "SYMBOLS": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "SYMBOLS.md"
+    },
+    "PAGE-CAPABILITIES": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "PAGE-CAPABILITIES.md"
+    },
+    "METRIC-VERIFY": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "METRIC-VERIFY.md"
+    },
+    "GRAPHICS-WORKER": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "GRAPHICS-WORKER.md"
+    },
+    "APP-ASSERTIONS": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "APP-ASSERTIONS.md"
+    },
+    "EVIDENCE-JOIN": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "EVIDENCE-JOIN.md"
+    },
+    "QL-SECURITY": {
+      "commit": null,
+      "status": "blocked",
+      "criteriaRecord": "QL-SECURITY.md"
+    },
+    "QL-BACKEND": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "QL-BACKEND.md"
+    },
+    "QL-QUERIES": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "QL-QUERIES.md"
+    },
+    "QL-CORRELATION": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "QL-CORRELATION.md"
+    },
+    "OVERHEAD": {
+      "commit": null,
+      "status": "blocked",
+      "criteriaRecord": "OVERHEAD.md"
+    },
+    "MAP-ACCEPTANCE": {
+      "commit": null,
+      "status": "blocked",
+      "criteriaRecord": "MAP-ACCEPTANCE.md"
+    },
+    "FLOOR-PLAN-ACCEPTANCE": {
+      "commit": null,
+      "status": "blocked",
+      "criteriaRecord": "FLOOR-PLAN-ACCEPTANCE.md"
+    },
+    "HOSTED-EVAL": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "HOSTED-EVAL.md"
+    },
+    "SUBAGENT-EVAL": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "SUBAGENT-EVAL.md"
+    },
+    "R12": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "R12.md"
+    },
+    "R2": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "R2.md"
+    },
+    "R13": {
+      "commit": null,
+      "status": "partial",
+      "criteriaRecord": "R13.md"
+    },
+    "FINAL-RELEASE": {
+      "status": "partial",
+      "criteriaRecord": "FINAL-RELEASE.md"
+    }
+  }
+}

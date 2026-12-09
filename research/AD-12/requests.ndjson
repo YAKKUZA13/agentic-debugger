@@ -1,0 +1,2 @@
+{"type":"request-usage","requestId":"fixture-1","usage":{"inputTokens":60,"outputTokens":6,"cachedReadTokens":15,"cacheWriteTokens":6,"reasoningTokens":2}}
+{"type":"request-usage","requestId":"fixture-2","usage":{"inputTokens":20,"outputTokens":5,"cachedReadTokens":8,"cacheWriteTokens":1,"reasoningTokens":1}}

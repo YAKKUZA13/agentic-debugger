@@ -1,0 +1,15 @@
+# R10 AD-21 pilot preregistration
+
+Run the installed authenticated Codex CLI with `gpt-6.2-sol`, low reasoning effort, a read-only sandbox, disabled shell/web/apps and a fresh ephemeral working directory. Work only on controlled synthetic evidence. The deterministic preparation uses the same built offline MCP stdio server and AD-20 verification workflow for all arms, then conveys its selected response and the same task prompt. No model runs a benchmark or edits a fix. The only possible model tool use is native analysis delegation in C. The answer contract and ground truth are fixed independently of the responses.
+
+| Arm | Condition |
+|---|---|
+| A | Master alone with ordinary detail from the shared verification workflow and detailed comparison. |
+| B | Master alone with AD-25 compact verification and comparison. |
+| C | Same bytes as B plus an instruction to ask one native child for one independent scope analysis, then wait. The child has the same selected model where the host permits inheritance. |
+
+Two held-out synthetic tasks have three candidate randomized blocks each, sorted by hashes from the fixed seed `R10-AD21-03`. Routine is an eligible network threshold pass with CPU absent. Ambiguous contains a small numeric network improvement in the raw fixture, but a failed functional check excludes the current sample. The threshold is inconclusive, the overall verdict fails, and CPU is absent. The model must preserve component and overall verdicts, CPU abstention, causal restraint and actual evidence refs. A verified patch is outside this pilot. Grade the six frozen checks in `design.json` and one reference check without human interpretation. Keep failed answers in the denominator of attempt completion and publish per-check accuracy with its denominator.
+
+Each session has a 45-second bound and 1 MiB output limit per stream. Keep one native child at most by prompt and host limits, and check completed native collaboration events and a concrete child identifier. Model statements alone cannot establish delegation or the child's selected model. Stop C after the first two C attempts if neither has traceable native execution. Stop the study on the second provider rate-limit/unavailable outcome. Do not retry failed slots or substitute a provider, model, separate fresh host call, or simulated child for native execution. Keep every attempted slot and record skipped slots with reasons. The default recommendation remains single agent unless a later adequately sized study with matched telemetry supports optional delegation.
+
+Record exact preparation MCP tool call counts and result bytes, per-slot wall time, sanitized answer/evaluation, CLI-reported usage, provider failures, and completed child evidence where available. Host usage can only be attributed to the stream/thread that reported it. Report absent child attribution, actual model identity, context peak, provider cost, requests, compactions or fix rate as unmeasured. Published normalized logs consist of event types, tool names, run-local aliases and counters. Raw transcripts and provider errors stay outside the report archive.

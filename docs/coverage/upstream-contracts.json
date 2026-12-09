@@ -1,0 +1,1089 @@
+{
+  "version": 1,
+  "baselineRevision": null,
+  "capabilities": [
+    {
+      "capabilityId": "devtools.input",
+      "upstreamNames": [
+        "click",
+        "drag",
+        "fill",
+        "fill_form",
+        "handle_dialog",
+        "hover",
+        "press_key",
+        "type_text",
+        "upload_file"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryInput"
+      ],
+      "schemaHashes": {
+        "click": [
+          "1b3b98326c063ea7c9741425bfb1ab7590f2a5bc87fadc5185cef87d3554a345"
+        ],
+        "drag": [
+          "1abb697cd2632176320e8c4fa6e21dc97ac5e3434915800d5fa895b00acb9953"
+        ],
+        "fill": [
+          "4ea5157b35d45e7c21fb5f5326701defd98bc6b4dd543f6fb4cdd73008242a85"
+        ],
+        "fill_form": [
+          "edce96fd3e2d74bd9ec016975a0370d44567c859fc70b38b77362d46a39d24b3"
+        ],
+        "handle_dialog": [
+          "07930c4f2387b8c3c50f26d77bb59f45c49567981a53431db13de85e8055c28e"
+        ],
+        "hover": [
+          "a3e7169654403834908b47b57a94a28587dd150da8289595558f2b83959053d4"
+        ],
+        "press_key": [
+          "dd7a8909f68f713548b5718b56c4068b44ed2a3595dca295a1db92b27dbdb658"
+        ],
+        "type_text": [
+          "965ab88e95cb84a6f99bbad2e6c4609716e9faf59084631789f06f778c8aed7e"
+        ],
+        "upload_file": [
+          "260a1daa069cc9f75d653a5a334d8606f4f6c248c11d82af4c7388cfb7fec393"
+        ]
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Use the product typed replay actions and Puppeteer; upstream methods were discovered only.",
+      "overheadClass": "not measured",
+      "decision": "reuse indirectly"
+    },
+    {
+      "capabilityId": "devtools.navigation",
+      "upstreamNames": [
+        "close_page",
+        "list_pages",
+        "navigate_page",
+        "new_page",
+        "select_page",
+        "wait_for"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryNavigation"
+      ],
+      "schemaHashes": {
+        "close_page": [
+          "af6a621fce0e24e8f455cabdae0ce5cbf2eaa31445f0148ac76a9e5d171cf2b4"
+        ],
+        "list_pages": [
+          "c6dca87757931180cee8581ada984468673a102ec71c963aa6e23997d0e04c64",
+          "6328ca34f23b46d509f770f0c0889fc4c3e6ce98b7ada73ae51acbc413a41e19"
+        ],
+        "navigate_page": [
+          "552c7303c98bd1775d23dac8eab0227751dbd1e8173a63d77dc3c3af1c4ac50f"
+        ],
+        "new_page": [
+          "9cea93d4a9ff265da18db60bb02192f836ae6636ca1c5f5ada9695cae67ad574"
+        ],
+        "select_page": [
+          "f43ead0b6fbe279cec8d0a2e59663c6905501cf022916f931c74f39b31a27704"
+        ],
+        "wait_for": [
+          "bdb5b244bafdbe83154a87170291d160accfc7fdd98e2d6ef942cd751af6c10a"
+        ]
+      },
+      "positiveFixtures": [
+        "pages.valid"
+      ],
+      "negativeFixtures": [],
+      "limitations": "Pages catalog resolves the owned tab; document and target lifecycle are covered by AD-26.",
+      "overheadClass": "not measured",
+      "decision": "reuse indirectly"
+    },
+    {
+      "capabilityId": "devtools.emulation",
+      "upstreamNames": [
+        "emulate",
+        "resize_page"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryEmulation"
+      ],
+      "schemaHashes": {
+        "emulate": [
+          "8259273af5a3c98c4b13d6da2dc81fd37920d098efb28a159eba4d32393b5c0d"
+        ],
+        "resize_page": [
+          "cae6262fd6bb4949537c22a0f253047390f4c7500b80b4485a7c7a71d02572ef"
+        ]
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Viewport is part of the existing scenario; additional emulation requires controlled factor metadata.",
+      "overheadClass": "not measured",
+      "decision": "reuse indirectly"
+    },
+    {
+      "capabilityId": "devtools.performance",
+      "upstreamNames": [
+        "performance_analyze_insight",
+        "performance_start_trace",
+        "performance_stop_trace"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": true,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned browser with page selection",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryPerformance"
+      ],
+      "schemaHashes": {
+        "performance_analyze_insight": [
+          "bd244366eea84ebbb6133e8fbef8b1bb62c26f7f5d6d54d6e7bde9433aaf338a"
+        ],
+        "performance_start_trace": [
+          "b8bd58edc8b08660ca8e134c983996a10a1440da89164b172c8d9bdf5ee1b0fd"
+        ],
+        "performance_stop_trace": [
+          "b02e923b02d91a2225c39e39f6d1e72c30ca91a0adfb905f795ecf218289f014"
+        ]
+      },
+      "positiveFixtures": [
+        "trace.start",
+        "trace.stop"
+      ],
+      "negativeFixtures": [
+        "trace.stop.no-active",
+        "trace.start.competing"
+      ],
+      "limitations": "Text-only error signals can arrive without isError; measure compatibility with a bounded direct CDP trace separately.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "devtools.network",
+      "upstreamNames": [
+        "get_network_request",
+        "list_network_requests"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryNetwork"
+      ],
+      "schemaHashes": {
+        "get_network_request": [
+          "f9c105c6b8bee1ff201cb379a8a998ec171db45050ddb59b19531ed834793bba",
+          "1732583a5c023cd48faf51cb638e529a0130484acc545654fc472b2b6268a19a"
+        ],
+        "list_network_requests": [
+          "b43c1c3585759e48b163c60d36303a6b4fce770c5771c405c2c23f3625a1255f",
+          "e60b687683f4e7a2fd5c9d2ca066295824359838aaf79ccf62443d7f65d78c6a"
+        ]
+      },
+      "positiveFixtures": [
+        "network.valid"
+      ],
+      "negativeFixtures": [
+        "network.invalid-type"
+      ],
+      "limitations": "Basic retrieval only. Product timing uses CDP; redirects, cache, service workers and dependency claims need controls.",
+      "overheadClass": "not measured",
+      "decision": "reuse indirectly"
+    },
+    {
+      "capabilityId": "devtools.networkMocks",
+      "upstreamNames": [
+        "mock_network",
+        "remove_network_mock"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page",
+      "enabledByDefault": false,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--categoryNetworkMocks"
+      ],
+      "schemaHashes": {
+        "mock_network": [
+          "210ec4a8a221770d96166ab0ec44e32199cce7689198846eb4357aedf06c14ab"
+        ],
+        "remove_network_mock": [
+          "cb03a372af78362aff51bb8fbbd3dc3bb3a4c356165156db6cc547cdabcebf97"
+        ]
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Only use mocking as a declared controlled factor; it changes cache behavior.",
+      "overheadClass": "not measured",
+      "decision": "defer",
+      "reasonIfDeferred": "Only use mocking as a declared controlled factor; it changes cache behavior."
+    },
+    {
+      "capabilityId": "devtools.debugging",
+      "upstreamNames": [
+        "get_console_message",
+        "get_css_styles",
+        "lighthouse_audit",
+        "list_console_messages",
+        "screencast_start",
+        "screencast_stop",
+        "take_screenshot",
+        "take_snapshot"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryDebugging"
+      ],
+      "schemaHashes": {
+        "get_console_message": [
+          "7740e0fbb7da69e4d4f8b173c329cf2c06ac2922770e1a4b452e1ebbcbd76464",
+          "51574b178d0fd4aead4bb484b8157cbcbed5cbb8ac3733bbc17651281d2468bf"
+        ],
+        "get_css_styles": [
+          "f392a5ccb7f220350c6e5bfb92db3f36d68e38d2528e7d3350e6a8d5688d6c3b"
+        ],
+        "lighthouse_audit": [
+          "0b8ac2037d3d07f285fcaee42f165dc56cd31e75e2ec1a10ee78f66257a2f87c"
+        ],
+        "list_console_messages": [
+          "28515c277c342b1df6f388eb60e7c7db45f0d6ce5aedbdf43ce8f8d32b4f2a86",
+          "97849f6b7c2f4850d831b2c6cc29e594affce7e5cb281bb10513f72bb6fa8cf2"
+        ],
+        "screencast_start": [
+          "3886c72f1217dd2bd4826787de0d55b98c09476980c6c9f1363235c61788bcd9"
+        ],
+        "screencast_stop": [
+          "4d200b0a3e2b0c04fc982ced83d4ee38fb8f65c03811c51e4b2985c0cd300d13"
+        ],
+        "take_screenshot": [
+          "b4061c8f2dc57612b141f5d669558f85babbd9c1d5851f1366ea20e90c46d5cc"
+        ],
+        "take_snapshot": [
+          "fd8b534c79dab2605945b719d213e5ff4e5bdfb6d3f30a185d52f01f92a886e2"
+        ]
+      },
+      "positiveFixtures": [
+        "snapshot.valid",
+        "console.valid"
+      ],
+      "negativeFixtures": [
+        "snapshot.invalid-page",
+        "console.invalid-page"
+      ],
+      "limitations": "DOM and console transport only. Upstream eval is disabled; screencast, screenshot, logpoints and Lighthouse need separate purpose and measurement.",
+      "overheadClass": "not measured",
+      "decision": "reuse indirectly"
+    },
+    {
+      "capabilityId": "devtools.extensions",
+      "upstreamNames": [
+        "install_extension",
+        "list_extensions",
+        "reload_extension",
+        "trigger_extension_action",
+        "uninstall_extension"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "browser profile",
+      "enabledByDefault": false,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--categoryExtensions"
+      ],
+      "schemaHashes": {
+        "install_extension": [
+          "67e0bc69bc28715bed75960d1b58076ca4df7b5dcc636624de8606fda82feed2"
+        ],
+        "list_extensions": [
+          "b5b8005891e0e397df7e917d7f2461f6cf4ccfad2ceb70dd8ec4e04848881df9"
+        ],
+        "reload_extension": [
+          "eaace6ddb5eebcdcb2cff49b9c26ff47b35711068b2eadd16cca4cdac2260e4f"
+        ],
+        "trigger_extension_action": [
+          "1d615dc7d1305ec7f2eba68a1255d0b1a34c2b6a023e459f9e22dfd97ba7b155"
+        ],
+        "uninstall_extension": [
+          "ea3b8d001f32e7de7641e9155596645f0615b54ab1d71867e06fb61255cb02f3"
+        ]
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Installation and extension mutations are outside the diagnostic workload.",
+      "overheadClass": "not measured",
+      "decision": "out of scope",
+      "reasonIfDeferred": "Installation and extension mutations are outside the diagnostic workload."
+    },
+    {
+      "capabilityId": "devtools.experimentalThirdParty",
+      "upstreamNames": [
+        "execute_3p_developer_tool",
+        "list_3p_developer_tools"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page / experimental fixture",
+      "enabledByDefault": false,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryExperimentalThirdParty"
+      ],
+      "schemaHashes": {
+        "execute_3p_developer_tool": [
+          "7ac4bfc8c9e997db4a6351a52bf4a010e2eb6c1c44e9a2a16cfd7013222d3e4c"
+        ],
+        "list_3p_developer_tools": [
+          "35a12ddfe712b65f9291efefe19d7872b748d842bd1e46c9f1c4dee61db63507"
+        ]
+      },
+      "positiveFixtures": [
+        "third-party.list",
+        "third-party.execute"
+      ],
+      "negativeFixtures": [
+        "third-party.execute.missing"
+      ],
+      "limitations": "Debugging-tagged fixture only until AD-19 validates policy and event-based discovery.",
+      "overheadClass": "not measured",
+      "decision": "defer",
+      "reasonIfDeferred": "Debugging-tagged fixture only until AD-19 validates policy and event-based discovery."
+    },
+    {
+      "capabilityId": "devtools.memory",
+      "upstreamNames": [
+        "analyze_heapsnapshot_contexts",
+        "close_heapsnapshot",
+        "compare_heapsnapshots",
+        "get_heapsnapshot_class_nodes",
+        "get_heapsnapshot_details",
+        "get_heapsnapshot_dominators",
+        "get_heapsnapshot_duplicate_strings",
+        "get_heapsnapshot_edges",
+        "get_heapsnapshot_object_details",
+        "get_heapsnapshot_retainers",
+        "get_heapsnapshot_retaining_paths",
+        "get_heapsnapshot_summary",
+        "query_heapsnapshot_objects",
+        "take_heapsnapshot"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": true,
+      "analysisTested": "synthetic snapshot summary only",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page / local fixture heap",
+      "enabledByDefault": true,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--no-categoryMemory"
+      ],
+      "schemaHashes": {
+        "analyze_heapsnapshot_contexts": [
+          "cfb2071e8179e9a85dc21697692da1cdd0c211f8c678604ea20593c52bd82bd0"
+        ],
+        "close_heapsnapshot": [
+          "e8736633e34eb568323d4472eb4032a86d99552befba16eb9b7e2d50c39c6f1e"
+        ],
+        "compare_heapsnapshots": [
+          "5de047c03b957ee7de50e52e953c23eccbba5a1967923dc584e135964649a281"
+        ],
+        "get_heapsnapshot_class_nodes": [
+          "71e7963b185e7f6a23b09be15036f9637be181eed02b953fc8c2cc3192a7cb16"
+        ],
+        "get_heapsnapshot_details": [
+          "352decf318a8512fdbbe00b7bfdda90a4d8e612f7db81c2ae68ea16a6349c567"
+        ],
+        "get_heapsnapshot_dominators": [
+          "92f3b596976f8884bb0071191ff3851f047ab33f26bcb7dd5730e9862ebcaded"
+        ],
+        "get_heapsnapshot_duplicate_strings": [
+          "1cbcb3a50b81148bc5383e122793f7a1c9b33b16e93b71efe902a7be295a3b28"
+        ],
+        "get_heapsnapshot_edges": [
+          "5d9c9f8b3e7465d3eaa148abfe9a3c118db81a9c336708388fd4dfcbbddf3191"
+        ],
+        "get_heapsnapshot_object_details": [
+          "9d6c34de96b18ddc46c1e9b2aa471276e094587beaf347dcaca4145f557ab259"
+        ],
+        "get_heapsnapshot_retainers": [
+          "0dc74e36832b58b7043f150e2ae0e61222c05f92a8802372d84222b64b2a9ebf"
+        ],
+        "get_heapsnapshot_retaining_paths": [
+          "886431852468288ffe9a3f64bcd2e1818322bea7593a38549e4b60e96a595907"
+        ],
+        "get_heapsnapshot_summary": [
+          "8f0adf2405331f5479a49351f5d193698da46676cd6094e217737b451b59d506"
+        ],
+        "query_heapsnapshot_objects": [
+          "02259c63ce4f682a9683163344a9dceaf755fa75a776edaa349c1756fbec7b40"
+        ],
+        "take_heapsnapshot": [
+          "0619fdaf818b6129c959de987feba2ddfa1a113742dc5e55b6007e6c857cd9d2"
+        ]
+      },
+      "positiveFixtures": [
+        "heap.take",
+        "heap.summary",
+        "heap.close"
+      ],
+      "negativeFixtures": [
+        "heap.take.invalid-page",
+        "heap.summary.missing"
+      ],
+      "limitations": "Summary or close success cannot establish retained-size, survivor, dominator or retention-path validity.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "devtools.experimentalWebmcp",
+      "upstreamNames": [
+        "execute_webmcp_tool",
+        "list_webmcp_tools"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned page / experimental fixture",
+      "enabledByDefault": false,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--no-categoryExperimentalWebmcp"
+      ],
+      "schemaHashes": {
+        "execute_webmcp_tool": [
+          "3e057c0307dbde59f5cfd0c411233150cca4a346526a686c03b0a803bd2b027d"
+        ],
+        "list_webmcp_tools": [
+          "126a55849818596c4d11ccc27eec45c56ab086921674297a731790b5e3559a57"
+        ]
+      },
+      "positiveFixtures": [
+        "webmcp.list",
+        "webmcp.execute"
+      ],
+      "negativeFixtures": [
+        "webmcp.execute.missing"
+      ],
+      "limitations": "Synthetic ordinary read tool only until AD-19 validates lifecycle and scope.",
+      "overheadClass": "not measured",
+      "decision": "defer",
+      "reasonIfDeferred": "Synthetic ordinary read tool only until AD-19 validates lifecycle and scope."
+    },
+    {
+      "capabilityId": "devtools.pwa",
+      "upstreamNames": [
+        "get_os_app_state",
+        "install_pwa",
+        "launch_pwa",
+        "uninstall_pwa"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "pipe-only browser backend",
+      "enabledByDefault": false,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--categoryPwa"
+      ],
+      "schemaHashes": {
+        "get_os_app_state": [
+          "cda6f328b9d3fd6731eedb9571afe74ec44a9987064d5c65710a0132939fbb01"
+        ],
+        "install_pwa": [
+          "7385347215ab6138475fd7e7707a5c56ed41c18f006c2b523437b9079379c234"
+        ],
+        "launch_pwa": [
+          "d617957536a6f9feb5e331643d4c869d8d2d6bfea1e89899a741b1b3860f1177"
+        ],
+        "uninstall_pwa": [
+          "e48ce2519105e23023cdcace0725ad307575429c6765e8168566039b4fd72fca"
+        ]
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "The product uses a loopback WebSocket to its owned browser.",
+      "overheadClass": "not measured",
+      "decision": "defer",
+      "reasonIfDeferred": "The product uses a loopback WebSocket to its owned browser."
+    },
+    {
+      "capabilityId": "devtools.webauthn",
+      "upstreamNames": [
+        "configure_webauthn"
+      ],
+      "source": "chrome-devtools-mcp",
+      "version": "1.14.0",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "virtual authenticator",
+      "enabledByDefault": false,
+      "prerequisites": [
+        "--pageIdRouting",
+        "--no-performanceCrux",
+        "--no-usageStatistics",
+        "--no-javascriptEvaluation",
+        "--no-fileNavigations",
+        "--no-sourceMaps",
+        "--memoryDebugging",
+        "--categoryExperimentalThirdParty",
+        "--categoryExperimentalWebmcp",
+        "--categoryWebauthn"
+      ],
+      "schemaHashes": {
+        "configure_webauthn": [
+          "06d5c1a69b9e97d0e452c484d8287ca877bd37ced397c8733f24ccf71aefb938"
+        ]
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Authentication mutations are outside runtime/performance diagnostics.",
+      "overheadClass": "not measured",
+      "decision": "out of scope",
+      "reasonIfDeferred": "Authentication mutations are outside runtime/performance diagnostics."
+    },
+    {
+      "capabilityId": "cdp.browser-system-target",
+      "upstreamNames": [
+        "Browser.getVersion",
+        "SystemInfo.getInfo",
+        "SystemInfo.getProcessInfo",
+        "Target.attachToTarget",
+        "Target.detachFromTarget",
+        "Target.getTargetInfo",
+        "Target.getTargets"
+      ],
+      "source": "Chrome CDP",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "browser and managed tab; SystemInfo browser-only",
+      "prerequisites": [
+        "owned Chrome target/session"
+      ],
+      "schemaHashes": {
+        "Browser.getVersion": "4079941485549951a280019fb8072fc019d0be9468f505ac1a6e81cd024a2fc5",
+        "SystemInfo.getInfo": "2ecea84159d5963358ca954ad8f6cc47b329792839672251461c154c98cd604c",
+        "SystemInfo.getProcessInfo": "4316c55b52e5eb24e813f8fb47e5066bd8548c51def74a3fd742eec12de1baa3",
+        "Target.attachToTarget": "9441e9b27acc05ed77e42eb20e15035a1415a50dea5cc4b285a147d2c8b993d4",
+        "Target.detachFromTarget": "23c57f05624dbf6e75150c46592c1fdfe08f8726ca04b96c1bd2faffa3df07fd",
+        "Target.getTargetInfo": "c2969a08ead551e1040bee8477a16eaee9b93f08a91ac80b8aa40edf1c2aec60",
+        "Target.getTargets": "47f34d85d78221d3380da0ce5878d6aff9b8043e0dbb3ea93534f97cfb6fabfc"
+      },
+      "positiveFixtures": [
+        "cdp.calls.Browser.getVersion.positive",
+        "cdp.calls.SystemInfo.getInfo.positive",
+        "cdp.calls.SystemInfo.getProcessInfo.positive",
+        "cdp.calls.Target.getTargetInfo.positive"
+      ],
+      "negativeFixtures": [
+        "cdp.calls.SystemInfo.getInfo.page-negative"
+      ],
+      "limitations": "Target discovery and scoped metadata only, no worker or hardware timing coverage.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "cdp.page-runtime",
+      "upstreamNames": [
+        "Page.addScriptToEvaluateOnNewDocument",
+        "Page.enable",
+        "Page.getFrameTree",
+        "Runtime.enable",
+        "Runtime.getIsolateId",
+        "Runtime.getHeapUsage"
+      ],
+      "source": "Chrome CDP",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "managed page/renderer",
+      "prerequisites": [
+        "owned Chrome target/session"
+      ],
+      "schemaHashes": {
+        "Page.addScriptToEvaluateOnNewDocument": "8e07038a4518232343205698cc396c406051f046c724e5e8297981a5a39468a7",
+        "Page.enable": "caf529b03f69c67a3e24ad90c13946a66f4fc597443542330dbf8fd5de8f0935",
+        "Page.getFrameTree": "32171d248e5892d4a27074b2098402f9736df7b458c583ae0e455fd07398c00d",
+        "Runtime.enable": "a54624ea9724ebf8012557d86f660ffe3b1199260a61e5bd3be45be0ef7c3923",
+        "Runtime.getIsolateId": "095f3cf6f51631f8019409c6e63aed6130c996f3ab26eb7f4c6150a197c63714",
+        "Runtime.getHeapUsage": "8ca0180a7dd4e5832bbd1b80af88f42b49296e908f89cc95e976e3d5f6e82d63"
+      },
+      "positiveFixtures": [
+        "cdp.calls.Page.getFrameTree.positive",
+        "cdp.calls.Runtime.getIsolateId.positive",
+        "cdp.calls.Runtime.getHeapUsage.positive"
+      ],
+      "negativeFixtures": [
+        "cdp.calls.Runtime.getHeapUsage.wrong-params"
+      ],
+      "limitations": "Frame tree, isolate and heap usage smoke only; epoch and observer coverage require AD-26.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "cdp.trace-stream",
+      "upstreamNames": [
+        "IO.close",
+        "IO.read",
+        "Tracing.end",
+        "Tracing.getCategories",
+        "Tracing.recordClockSyncMarker",
+        "Tracing.requestMemoryDump",
+        "Tracing.start"
+      ],
+      "source": "Chrome CDP",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "browser with owned target",
+      "prerequisites": [
+        "owned Chrome target/session"
+      ],
+      "schemaHashes": {
+        "IO.close": "9aefdbeacce1d0a8f1f869f346c4a383376bc6d4fd24d6d5f46bdbc33cee56bb",
+        "IO.read": "bda76efbd6d53e5ffc0a6cfe485e4b27416f6ba8d85e7d569397a7c2142d72de",
+        "Tracing.end": "c202da5482d4d0108faca62b49246d3fbc4efaf34206e639c5e95f6992001d8b",
+        "Tracing.getCategories": "abdc72fa4aab9e8a768c5a042bb0b9fb67fbc1a27fb4191b083b879a6221282c",
+        "Tracing.recordClockSyncMarker": "e57faed4a88c07ff0b093111d1ff86f0aa7e7401644f16bdfd63bfcd36d63881",
+        "Tracing.requestMemoryDump": "42d689211a1348e591152a2981268f17438565c32359d4961f914f3320c5a74f",
+        "Tracing.start": "c465bcf432f4c5e4189abca3eb1ba82ee1a0567b221901d4c2f7933f9ebe6328"
+      },
+      "positiveFixtures": [
+        "cdp.calls.Tracing.getCategories.positive"
+      ],
+      "negativeFixtures": [
+        "cdp.calls.Tracing.getCategories.page-control"
+      ],
+      "limitations": "Definitions discovered, only browser/page categories scope smoke; direct streaming remains AD-08.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "cdp.cpu-heap-memory",
+      "upstreamNames": [
+        "Memory.getDOMCounters",
+        "Memory.startSampling",
+        "Memory.stopSampling",
+        "Memory.getAllTimeSamplingProfile",
+        "Memory.getSamplingProfile",
+        "HeapProfiler.collectGarbage",
+        "HeapProfiler.getSamplingProfile",
+        "HeapProfiler.startSampling",
+        "HeapProfiler.startTrackingHeapObjects",
+        "HeapProfiler.stopSampling",
+        "HeapProfiler.stopTrackingHeapObjects",
+        "HeapProfiler.takeHeapSnapshot",
+        "Profiler.setSamplingInterval",
+        "Profiler.start",
+        "Profiler.startPreciseCoverage",
+        "Profiler.stop"
+      ],
+      "source": "Chrome CDP",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": true,
+      "callable": "subset tested",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "page / isolate / process depending on method",
+      "prerequisites": [
+        "owned Chrome target/session"
+      ],
+      "schemaHashes": {
+        "Memory.getDOMCounters": "9a168319804568e332c1a7ae35e98ddb7e88df3e4392ae8c5febac8cd3f064a5",
+        "Memory.startSampling": "a350a9456a873a74f4fb3434d64c163e37b692a67b5bc674b19ba49e1c748618",
+        "Memory.stopSampling": "c0bbd29768a0a9cb45bb807dcb2c1e8463ac5503d13a68818a5b5770efdc940f",
+        "Memory.getAllTimeSamplingProfile": "e3f9d29c19d52e5aee959c7450c320c1ae9050e9d9a593018a246d2ed2119e20",
+        "Memory.getSamplingProfile": "474e5cf646b22ce0fe24f55aecbea554d2f413328360b12a7a3866b17515745c",
+        "HeapProfiler.collectGarbage": "766baf87199ab1924e21138740caabe75120e9325b133781c33adc832ae497aa",
+        "HeapProfiler.getSamplingProfile": "218b0aa7689ab19d7401979dc0ff794efba8671922bc7125abafe844a8fb3bda",
+        "HeapProfiler.startSampling": "8159922de38a11c0210e07d7c2d18874250684dbce7fd7a6f28f7d3c923824d1",
+        "HeapProfiler.startTrackingHeapObjects": "98c18ad4ceae9fdb07752066ad77105f38b14726008eb9ef9cb9f0ce3b9210e2",
+        "HeapProfiler.stopSampling": "075a985e65d782f5ff942a57fd125b0b2d9c81d829876725b6206590f437d324",
+        "HeapProfiler.stopTrackingHeapObjects": "97470446a4034c7c7ab007ac23d41124555ae0558a9e23bf21c340b9c21be1cc",
+        "HeapProfiler.takeHeapSnapshot": "544df59aa9be6e97ad86dc164050a86b97590667d5aa0cb74d248b6b3c4457d4",
+        "Profiler.setSamplingInterval": "6fc0ee42f875f610a7564e3ea3d9e2cbaac815063447914d9968514feccf1c18",
+        "Profiler.start": "825fb8e8fe3ee791dafe8e7510784b0b906ed8c2d66262d7eb213f7f291e09dd",
+        "Profiler.startPreciseCoverage": "b67e9013d2c73f413fc918d9469f5e4de1418830d5fa6f9701435e7c41db5d33",
+        "Profiler.stop": "93cbf75ccde64668e4133ab4b2a03e0b9221c97a04f44db23a4b6f49a979fdcb"
+      },
+      "positiveFixtures": [
+        "cdp.calls.Memory.getDOMCounters.positive"
+      ],
+      "negativeFixtures": [],
+      "limitations": "Direct DOM counters only; profile, advanced heap and GC controls belong to AD-10 and AD-16.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "cdp.performance-network",
+      "upstreamNames": [
+        "CacheStorage.requestCacheNames",
+        "Network.enable",
+        "Performance.enable",
+        "Performance.getMetrics",
+        "ServiceWorker.enable",
+        "Storage.getUsageAndQuota"
+      ],
+      "source": "Chrome CDP",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned target",
+      "prerequisites": [
+        "owned Chrome target/session"
+      ],
+      "schemaHashes": {
+        "CacheStorage.requestCacheNames": "dc4950ae74b914787cb80e61b4c459bd9622ea19bfbb67632acce896fb4d8be1",
+        "Network.enable": "4e52d4dc6c7a88f81223244069d687d23bd1bbaf5db0c7ba05f0286d99266975",
+        "Performance.enable": "f5626db07e06f433e90a6282086a8cdf246424cb70da4b1b63cf569760f9e7ea",
+        "Performance.getMetrics": "7830a45cf214d1cdd1e3ce5e22db0ae9ff534ba07f2bc4c59902d0359e0e5eed",
+        "ServiceWorker.enable": "1888558029494d4cb6659749a4cb6fd79570507ccb610ea2cf3f00f34e33f66c",
+        "Storage.getUsageAndQuota": "943adb5f53651ce6942313f0ae81948b5ba443b345f9135921fc5a6da4cabe6a"
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Schema inventory only in this audit; existing bounded product telemetry and independent fixtures are tracked separately.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "cdp.dom-debugging",
+      "upstreamNames": [
+        "Accessibility.getFullAXTree",
+        "CSS.getMatchedStylesForNode",
+        "CSS.startRuleUsageTracking",
+        "DOM.getDocument",
+        "DOMSnapshot.captureSnapshot",
+        "Overlay.enable",
+        "Debugger.enable"
+      ],
+      "source": "Chrome CDP",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": true,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "owned document and target",
+      "prerequisites": [
+        "owned Chrome target/session"
+      ],
+      "schemaHashes": {
+        "Accessibility.getFullAXTree": "9072925b5a4765b796bbf8e21c197dbc8d55f2ffaf5ea74755e54ed49e3c0e64",
+        "CSS.getMatchedStylesForNode": "015fd68ef8e9660980acc4e63fd0f55c7afcd082f8b4e8e466ca180cd40f46a3",
+        "CSS.startRuleUsageTracking": "80a886144f0ba435076053d615f24483f4a80589bc4bd1cc43e16f4628fff3bf",
+        "DOM.getDocument": "dba5a3d78dd132468e5664b842c01f02422976ca39b73c42cf397de5b3ca50e4",
+        "DOMSnapshot.captureSnapshot": "3b660cfcc5712394c1e852aec1ae98263110081d022ad2e9f00efac80373cb7e",
+        "Overlay.enable": "acb0fa6504a6053e24056734e96887dbd232ab0807a57a9e443da2de9a8a05d8",
+        "Debugger.enable": "aba53cf34233f1de9e46d0f460092b8b6faaad55f4810bb8c469f3edf7d44879"
+      },
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Command definitions only; direct execution and evidence correlation remain pending.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "browser.observers",
+      "upstreamNames": [
+        "PerformanceObserver"
+      ],
+      "source": "see upstream-contracts.md",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": false,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "top-level page",
+      "prerequisites": [
+        "supportedEntryTypes"
+      ],
+      "schemaHashes": {},
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Direct runtime completeness and overhead still require fixture controls.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "browser.graphics-memory",
+      "upstreamNames": [
+        "WebGL timer query",
+        "WebGPU timestamp query",
+        "WebAssembly.Memory"
+      ],
+      "source": "see upstream-contracts.md",
+      "version": "Chrome/158.0.8127.108",
+      "documented": true,
+      "discovered": false,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "explicit app capability",
+      "prerequisites": [
+        "hardware and context feature support"
+      ],
+      "schemaHashes": {},
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "No hardware timing query or backing-memory semantics verified by B0.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    },
+    {
+      "capabilityId": "perfetto.trace-processor",
+      "upstreamNames": [
+        "trace_processor_shell"
+      ],
+      "source": "see upstream-contracts.md",
+      "version": "59.1",
+      "documented": true,
+      "discovered": false,
+      "callable": "not run",
+      "captureTested": false,
+      "analysisTested": "not run",
+      "correlated": false,
+      "verificationEligible": false,
+      "targetScope": "offline local trace",
+      "prerequisites": [
+        "native binary 59.1"
+      ],
+      "schemaHashes": {},
+      "positiveFixtures": [],
+      "negativeFixtures": [],
+      "limitations": "Fresh offline store returned missing; capture and import run evidence belongs to the standalone reproduction.",
+      "overheadClass": "not measured",
+      "decision": "integrate"
+    }
+  ]
+}

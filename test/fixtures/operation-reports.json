@@ -1,0 +1,47 @@
+{
+  "source": "synthetic operation report fixture",
+  "reports": [
+    {
+      "version": 1,
+      "operationId": "fixture-worker-completed",
+      "revision": { "status": "measured", "value": { "commit": "fixture-revision" } },
+      "scenario": { "batch": "unique", "count": 2 },
+      "pipeline": "worker-2",
+      "outcome": "completed",
+      "clock": { "timeOrigin": 1000 },
+      "timeline": { "startedAt": 10, "settledAt": 1610 },
+      "input": { "handlerWaitMs": { "status": "measured", "value": 4 }, "inputToFrameMs": { "status": "measured", "value": 20 } },
+      "longTasks": { "status": "measured", "value": [] },
+      "jobs": [
+        { "status": "measured", "transport": { "status": "measured", "value": { "outputBytes": 1024 } } },
+        { "status": "measured", "transport": { "status": "measured", "value": { "outputBytes": 2048 } } }
+      ]
+    },
+    {
+      "version": 1,
+      "operationId": "fixture-worker-cancelled",
+      "revision": { "status": "unavailable" },
+      "scenario": { "batch": "unique", "count": 2 },
+      "pipeline": "worker-2",
+      "outcome": "cancelled",
+      "clock": { "timeOrigin": 2000 },
+      "timeline": { "startedAt": 20, "settledAt": 70 },
+      "input": { "handlerWaitMs": { "status": "measured", "value": 0 }, "inputToFrameMs": { "status": "unavailable" } },
+      "longTasks": { "status": "unavailable" },
+      "jobs": [{ "status": "unavailable" }]
+    },
+    {
+      "version": 1,
+      "operationId": "fixture-sync-completed",
+      "revision": { "status": "unavailable" },
+      "scenario": { "batch": "single", "count": 1 },
+      "pipeline": "sync",
+      "outcome": "completed",
+      "clock": { "timeOrigin": 3000 },
+      "timeline": { "startedAt": 30, "settledAt": 1530 },
+      "input": { "handlerWaitMs": { "status": "measured", "value": 2 }, "inputToFrameMs": { "status": "measured", "value": 18 } },
+      "longTasks": { "status": "measured", "value": [{ "start": 30, "durationMs": 180 }] },
+      "jobs": [{ "status": "not-applicable" }]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "mapped-wait": {
+    "links": [
+      [
+        "interaction.wait-task",
+        "interaction",
+        "blocking-trace"
+      ]
+    ],
+    "union": {
+      "interaction.wait-task": 19
+    }
+  },
+  "other-target": {
+    "links": [],
+    "counter": [
+      "NO_RIGHT_SOURCE"
+    ]
+  },
+  "missing-clock": {
+    "links": [],
+    "counter": [
+      "CLOCK_UNVERIFIED"
+    ]
+  },
+  "nested-slices": {
+    "links": [
+      [
+        "interaction.wait-task",
+        "interaction",
+        "parent"
+      ],
+      [
+        "interaction.wait-task",
+        "interaction",
+        "nested"
+      ],
+      [
+        "interaction.wait-task",
+        "interaction",
+        "alternate-source"
+      ]
+    ],
+    "union": {
+      "interaction.wait-task": 30
+    }
+  },
+  "gc-layout": {
+    "links": [
+      [
+        "frame.layout",
+        "frame",
+        "layout"
+      ],
+      [
+        "frame.gc",
+        "frame",
+        "gc"
+      ]
+    ],
+    "union": {
+      "frame.layout": 5,
+      "frame.gc": 7
+    }
+  },
+  "uncertain-clock": {
+    "links": [],
+    "counter": [
+      "UNCERTAIN_OVERLAP"
+    ]
+  },
+  "independent-c28": {
+    "links": [],
+    "counter": [
+      "DISJOINT",
+      "THREAD_MISMATCH"
+    ]
+  },
+  "partial-source": {
+    "links": [
+      [
+        "interaction.wait-task",
+        "interaction",
+        "partial-task"
+      ]
+    ],
+    "union": {
+      "interaction.wait-task": 15
+    },
+    "coverage": "partial"
+  }
+}

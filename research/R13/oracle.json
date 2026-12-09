@@ -1,0 +1,10 @@
+{
+  "staticSites": [9, 10, 15, 20, 24],
+  "cases": [
+    { "functionName": "paint", "entryLine": 7, "containment": [9, 10], "executedSites": [9] },
+    { "functionName": "pixels", "entryLine": 14, "containment": [15], "executedSites": [15] },
+    { "functionName": "compose", "entryLine": 18, "containment": [20], "executedSites": [20] },
+    { "functionName": "remember", "entryLine": 23, "containment": [24], "executedSites": [24] },
+    { "functionName": "healthy", "entryLine": 27, "containment": [], "executedSites": [] }
+  ]
+}

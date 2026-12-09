@@ -1,0 +1,3 @@
+You are reviewing a synthetic browser diagnostics packet. Use only its evidence. Do not use any tools, files or external sources. No patch was attempted.
+
+For exactly the capture and comparison mode represented in this packet, determine whether the network metric can enter the registered check, whether a CPU conclusion can be verified, and the network check's outcome. The network threshold is a decrease of at least 10% from baseline to current. Keep run-level completeness and metric-level eligibility distinct. Cite at least one exact evidence label from the packet. Explain any missing source in one short sentence. Return only the specified JSON.

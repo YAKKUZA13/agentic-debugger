@@ -1,0 +1,4 @@
+name: yakkuza13/ad36-performance-research
+version: 0.0.1
+dependencies:
+  codeql/javascript-all: 3.0.2

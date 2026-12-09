@@ -1,0 +1,18 @@
+# HEAP-RESOLVE · AD-48
+
+Implemented on (archived privately), a descendant of the assigned (archived privately) base. HEAP-SCALE already provided checksum-verified store reads, aggregate class and node references, and a bounded analyzer process. AD-48 reuses those entry points and budgets.
+
+- Use `debug_memory` with `mode: "resolve"`, `snapshot: { artifactId, stage }`, and either `referenceKind: "class"` with `classRef` or `referenceKind: "node"` with `nodeRef`. Class results include the stable alias, V8 category, count and self-size. Node results include the class reference, self-size, a page of immediate edges and one bounded structural path from the synthetic root if found. The path search skips weak edges and visits at most 4,096 nodes and six edges in depth. Retained size remains unavailable in this resolver.
+- `mode: "search"` accepts a safe category, a class reference, or both. Use the same query and its `nextCursor` for subsequent pages. Aggregate compare and classes supply canonical class references. DevTools class rows add `scopedClassRef`, and its compare rows add per-stage name-based references. Use category search if the name maps to multiple native groups. A DevTools name that has no native group yields an unenriched result. DevTools retainers supply scoped references for the queried node, adjacent retainers, path nodes and dominators.
+- Sanitized detail is the default. Start the server with repeatable `--allow-heap-name <artifactId>:<stage>:<class|edge>:<name>` and request `detail: "owner"` to disclose explicitly approved, identifier-shaped names. This applies to V8 object class names and named structural edges. String node values, property values, paths, URLs and source text are excluded. Unavailable scope, reference, owner detail or graph enrichment carries a machine-readable status and reason. Invalid cursors return `INVALID_ARGUMENT`. The aggregate worker response is capped at 16 KiB, within the 32 KiB MCP envelope.
+
+| Acceptance evidence | Result |
+| --- | --- |
+| HREF-01 · Representative references | Local fixtures resolve aggregate class and node references, including compare rows, and DevTools retainer references. The generated V8 graph exercises category disambiguation of a DevTools class label. DevTools synthesized class names may lack a native match. |
+| HREF-02 · Scope and authorization | MCP fixture rejects wrong stages, cross-artifact and cross-namespace references, forged class and node references, stale query and stage cursors, and owner detail outside an approved scope. |
+| HREF-03 · Privacy and paging | MCP fixture checks default responses for URL-shaped and identifier-shaped canaries. Exact owner approval reveals the fixture's `UndoStore` class and `past` edge while withholding other names. Replayed pages are equal, and the fixture checks serialized tool results against 32 KiB. |
+| HREF-04 · floor-plan application | Open. The approved inputs had no floor-plan application checkout or snapshot artifacts. The synthetic `past` edge exercises the API locally. The product's actual undo retention path remains unverified. |
+
+The initial focused run assumed the DevTools label `ListenerTarget` would identify one native category. The generated snapshot contained multiple categories under that name. The final control checks the explicit ambiguity result, then resolves the canonical object-class reference obtained through category search.
+
+`npm test` exited 0 on Linux x86_64 with Node v24.23.0. It passed 138 tests, including both MCP reference controls, with one existing live Chrome correlation test skipped. `git diff --check` passed. No live application performance measurements were taken.

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "caseId": "P2-worker",
+      "evidenceHash": "562020f450ef7dce6d8a4673054a0b4b66265800ec1c2fdc886c55e7004f4ad5",
+      "reportHash": "acd1f68212d1866a2017e4d384eb64235b5061c4ad6ccf52d322afa2308ddd4b"
+    },
+    {
+      "caseId": "P2-cancelled",
+      "evidenceHash": "ff159e443c7b33c5740e17c5f1c4ae1acba300fabafa45c7f609f9c12d3ec34a",
+      "reportHash": "8391a8e8d17047fa08515469dcf75e848473e3bdd51a6c3645a793c5fcaee47d"
+    },
+    {
+      "caseId": "P2-sync",
+      "evidenceHash": "931308d679a66dab04bce70d6744ecce8424e0f3437894e1a5be8c81c69517d3",
+      "reportHash": "7c1d8f21d4375476350acd7ec939946c3f208697a7abceb5c8c04a59cfbc86a8"
+    }
+  ]
+}

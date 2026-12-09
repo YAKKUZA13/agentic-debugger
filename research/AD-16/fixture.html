@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Owned memory diagnostic fixture</title>
+<button id="open">Open component</button>
+<button id="close">Close component</button>
+<button id="churn">Allocate during operation</button>
+<button id="reuse">Reuse buffer during operation</button>
+<output id="state">Ready</output>
+<section id="mount"></section>
+<script type="module">
+const mode = new URLSearchParams(location.search).get('case');
+const state = document.querySelector('#state');
+const mount = document.querySelector('#mount');
+const active = [];
+const detached = [];
+const closures = [];
+const cache = new Map();
+const eventName = 'controlled-ad16-listener';
+const canary = 'private-heap-sentinel-ad16-73c5';
+const wasm = mode === 'wasm' ? new WebAssembly.Memory({ initial: 1, maximum: 9 }) : undefined;
+let liveListeners = 0;
+let operations = 0;
+let checksum = 0;
+
+class ListenerPayload { constructor(index) { this.index = index; this.data = new Array(2048).fill(index); this.marker = canary; } }
+class ClosurePayload { constructor(index) { this.index = index; this.data = new Array(2048).fill(index); } }
+class CachePayload { constructor(index) { this.index = index; this.data = new Array(2048).fill(index); } }
+class TransientPayload { constructor(index) { this.index = index; this.data = new Array(2048).fill(index); } }
+class MatrixPayload { constructor(index) { this.values = new Float64Array(16).fill(index); } }
+
+function send(phase) {
+  return fetch('/oracle', { method: 'POST', body: JSON.stringify({ phase, mode, operations, liveListeners,
+    detached: detached.length, closures: closures.length, cache: cache.size, visibleNodes: mount.childElementCount,
+    ...(wasm && { wasmOracleBytes: wasm.buffer.byteLength }), checksum }) });
+}
+
+document.querySelector('#open').addEventListener('click', async () => {
+  const index = ++operations;
+  const view = document.createElement('article');
+  if (mode.startsWith('detached')) view.append(Object.assign(document.createElement('button'), { textContent: 'Owned detached control' }));
+  mount.append(view);
+  if (mode.startsWith('listener')) {
+    const data = new ListenerPayload(index);
+    const listener = () => { checksum += data.data[0] + data.index; };
+    window.addEventListener(eventName, listener);
+    liveListeners++;
+    if (mode === 'listener-fixed') active.push(listener);
+    window.dispatchEvent(new Event(eventName));
+  } else if (mode.startsWith('closure')) {
+    const retained = new ClosurePayload(index);
+    closures.push(() => retained.data[0]);
+  } else if (mode === 'cache') {
+    const key = index % 2;
+    if (!cache.has(key)) cache.set(key, new CachePayload(key));
+  } else if (mode === 'transient') {
+    const temporary = Array.from({ length: 64 }, (_, offset) => new TransientPayload(index + offset));
+    checksum += temporary[0].data[0];
+  } else if (mode === 'matrix') {
+    const key = index % 2;
+    if (!cache.has(key)) cache.set(key, new MatrixPayload(key));
+    const fresh = new MatrixPayload(key);
+    if (fresh.values[0] !== cache.get(key).values[0]) throw new Error('Matrix parity failed');
+  } else if (wasm) wasm.grow(1);
+  await send('opened');
+  state.textContent = 'Opened';
+});
+
+document.querySelector('#close').addEventListener('click', async () => {
+  if (mode === 'detached') detached.push(...mount.children);
+  mount.replaceChildren();
+  if (mode === 'listener-fixed') {
+    for (const listener of active.splice(0)) {
+      window.removeEventListener(eventName, listener);
+      liveListeners--;
+    }
+  }
+  if (mode === 'closure-fixed') closures.length = 0;
+  await send('closed');
+  state.textContent = 'Closed';
+});
+
+function allocateBurst(base) {
+  const temporary = Array.from({ length: 128 }, (_, index) => new TransientPayload(base + index));
+  checksum += temporary[0].data[0];
+}
+
+const reused = new TransientPayload(0);
+async function exercise(allocate) {
+  for (let index = 0; index < 36; index++) {
+    if (allocate) allocateBurst(index);
+    else {
+      reused.data.fill(index);
+      checksum += reused.data[0];
+    }
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  await send(allocate ? 'allocation-churn' : 'allocation-reuse');
+  state.textContent = 'Allocation done';
+}
+
+document.querySelector('#churn').addEventListener('click', () => void exercise(true));
+document.querySelector('#reuse').addEventListener('click', () => void exercise(false));
+</script>

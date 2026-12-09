@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "seed": "R10-AD21-03",
+  "repeats": 3,
+  "timeoutMs": 45000,
+  "model": "gpt-6.2-sol",
+  "tasks": {
+    "routine": {
+      "baseline": 100,
+      "current": 85,
+      "functionalFixture": "pass",
+      "oracle": { "networkEligible": true, "networkCheck": "pass", "functionalCheck": "pass", "overall": "inconclusive", "cpuVerified": false, "causalityVerified": false }
+    },
+    "ambiguous": {
+      "baseline": 100,
+      "current": 97,
+      "functionalFixture": "fail",
+      "oracle": { "networkEligible": false, "networkCheck": "inconclusive", "functionalCheck": "fail", "overall": "fail", "cpuVerified": false, "causalityVerified": false }
+    }
+  }
+}

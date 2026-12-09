@@ -1,0 +1,473 @@
+{
+  "detailed": {
+    "verdict": {
+      "acceptanceStatus": "inconclusive",
+      "checks": [
+        {
+          "criterionId": "functional",
+          "evidenceRefs": [
+            "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+            "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a"
+          ],
+          "status": "pass"
+        },
+        {
+          "criterion": "metric",
+          "criterionId": "network-decrease",
+          "evidenceRefs": [
+            {
+              "artifactId": "artifact-1716e2f764ad9ff5a8719094cce8d4f5e42fdd208c9a8e57f44a1a3afe07c918",
+              "observationId": "c34-network-fixture"
+            },
+            {
+              "artifactId": "artifact-e8dc5d4f4a2e0a511bebf4fa578a913c511cde0e9d280fc7d6a2e3da532b645c",
+              "observationId": "c34-network-fixture"
+            }
+          ],
+          "metricId": "network.duration.max",
+          "observed": -0.15,
+          "operator": "decreaseByAtLeast",
+          "status": "pass",
+          "unit": "ratio",
+          "value": 0.05
+        },
+        {
+          "criterion": "metric",
+          "criterionId": "cpu-bound",
+          "evidenceRefs": [],
+          "metricId": "cpu.sample.weight",
+          "operator": "lte",
+          "reason": "A variant lacks eligible measured samples",
+          "status": "inconclusive",
+          "unit": "ms",
+          "value": 400
+        }
+      ],
+      "comparisonId": "comparison-afdc418e7b0c0f0ba97c52d33a0cdc36616365f876eca4c4a4a3bdd9d9bcd56e",
+      "criteriaHash": "c236ade9bd81925a1069233e0a827ebd8a37a5b8e7f32703b42260c0d6c700a2",
+      "criteriaId": "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+      "experimentId": "experiment-4cd3c8e4-50a4-4194-b3f6-1bb5d23cecc3",
+      "limitations": [],
+      "nativeVerificationStatus": "inconclusive",
+      "runIds": [
+        "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+        "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a"
+      ],
+      "schemaVersion": 2,
+      "status": "inconclusive",
+      "markdown": "# Registered experiment verification\n\nAcceptance **inconclusive**\n\n- Native verification **inconclusive**\n- Experiment experiment-4cd3c8e4-50a4-4194-b3f6-1bb5d23cecc3\n- Criteria criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731 (SHA-256 c236ade9bd81925a1069233e0a827ebd8a37a5b8e7f32703b42260c0d6c700a2)\n- Comparison comparison-afdc418e7b0c0f0ba97c52d33a0cdc36616365f876eca4c4a4a3bdd9d9bcd56e\n\n- functional **pass**\n- network-decrease **pass** (observed -0.15 ratio)\n- cpu-bound **inconclusive**\n"
+    },
+    "comparison": {
+      "baselineRunIds": [
+        "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34"
+      ],
+      "comparability": {
+        "reasons": [],
+        "status": "comparable"
+      },
+      "counts": {
+        "baseline": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 0,
+          "functionalInconclusive": 0,
+          "functionalPass": 1,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        },
+        "current": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 0,
+          "functionalInconclusive": 0,
+          "functionalPass": 1,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        }
+      },
+      "criteriaHash": "c236ade9bd81925a1069233e0a827ebd8a37a5b8e7f32703b42260c0d6c700a2",
+      "criteriaRef": "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+      "currentRunIds": [
+        "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a"
+      ],
+      "experimentId": "experiment-4cd3c8e4-50a4-4194-b3f6-1bb5d23cecc3",
+      "matching": {
+        "maxExcludedPerArm": 0,
+        "pairing": "unpaired"
+      },
+      "metrics": {
+        "cpu.sample.weight": {
+          "baseline": {
+            "attempts": [
+              {
+                "definitionVersion": "1",
+                "eligibility": "unavailable",
+                "evidenceRefs": [],
+                "limitations": [],
+                "metricId": "cpu.sample.weight",
+                "reasons": [
+                  "REQUIRED_SOURCE_UNAVAILABLE"
+                ],
+                "requiredSources": [
+                  "cdp-cpu"
+                ],
+                "runId": "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+                "sourceCoverageRefs": [],
+                "sourceRefs": [
+                  {
+                    "artifactId": "artifact-1716e2f764ad9ff5a8719094cce8d4f5e42fdd208c9a8e57f44a1a3afe07c918"
+                  }
+                ],
+                "unit": "ms"
+              }
+            ],
+            "n": 0,
+            "values": []
+          },
+          "current": {
+            "attempts": [
+              {
+                "definitionVersion": "1",
+                "eligibility": "unavailable",
+                "evidenceRefs": [],
+                "limitations": [],
+                "metricId": "cpu.sample.weight",
+                "reasons": [
+                  "REQUIRED_SOURCE_UNAVAILABLE"
+                ],
+                "requiredSources": [
+                  "cdp-cpu"
+                ],
+                "runId": "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a",
+                "sourceCoverageRefs": [],
+                "sourceRefs": [
+                  {
+                    "artifactId": "artifact-e8dc5d4f4a2e0a511bebf4fa578a913c511cde0e9d280fc7d6a2e3da532b645c"
+                  }
+                ],
+                "unit": "ms"
+              }
+            ],
+            "n": 0,
+            "values": []
+          },
+          "direction": "lower-is-better",
+          "excluded": {
+            "baseline": 1,
+            "current": 1
+          },
+          "reason": "A variant lacks eligible measured samples",
+          "status": "unavailable"
+        },
+        "network.duration.max": {
+          "absoluteDelta": -15,
+          "baseline": {
+            "attempts": [
+              {
+                "captureFingerprint": "capture-a7d2e684062edd2e1e00fb14569b0f33c890da98a8172fb8a4044d97c0a92b07",
+                "definitionVersion": "1",
+                "eligibility": "eligible",
+                "estimator": "max:cdp-request-to-loading-finished",
+                "evidenceRefs": [
+                  {
+                    "artifactId": "artifact-1716e2f764ad9ff5a8719094cce8d4f5e42fdd208c9a8e57f44a1a3afe07c918",
+                    "observationId": "c34-network-fixture"
+                  }
+                ],
+                "limitations": [
+                  "CDP target scope only"
+                ],
+                "method": "max:cdp-request-to-loading-finished",
+                "metricId": "network.duration.max",
+                "quality": "derived",
+                "reasons": [],
+                "requiredSources": [
+                  "network"
+                ],
+                "runId": "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+                "sampleCount": 1,
+                "scope": {
+                  "clockId": "cdp-network",
+                  "runId": "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+                  "targetId": "c34-fixture-target"
+                },
+                "sourceCoverageRefs": [
+                  {
+                    "artifactId": "artifact-1716e2f764ad9ff5a8719094cce8d4f5e42fdd208c9a8e57f44a1a3afe07c918",
+                    "sourceId": "network"
+                  }
+                ],
+                "sourceRefs": [
+                  {
+                    "artifactId": "artifact-1716e2f764ad9ff5a8719094cce8d4f5e42fdd208c9a8e57f44a1a3afe07c918"
+                  }
+                ],
+                "unit": "ms",
+                "value": 100,
+                "windowId": "window-9c62b99319e61f57ed1ab25a1c832d2e2ae055ef582ea849079aa2db1a6d1def"
+              }
+            ],
+            "max": 100,
+            "median": 100,
+            "min": 100,
+            "n": 1,
+            "values": [
+              100
+            ]
+          },
+          "current": {
+            "attempts": [
+              {
+                "captureFingerprint": "capture-a7d2e684062edd2e1e00fb14569b0f33c890da98a8172fb8a4044d97c0a92b07",
+                "definitionVersion": "1",
+                "eligibility": "eligible",
+                "estimator": "max:cdp-request-to-loading-finished",
+                "evidenceRefs": [
+                  {
+                    "artifactId": "artifact-e8dc5d4f4a2e0a511bebf4fa578a913c511cde0e9d280fc7d6a2e3da532b645c",
+                    "observationId": "c34-network-fixture"
+                  }
+                ],
+                "limitations": [
+                  "CDP target scope only"
+                ],
+                "method": "max:cdp-request-to-loading-finished",
+                "metricId": "network.duration.max",
+                "quality": "derived",
+                "reasons": [],
+                "requiredSources": [
+                  "network"
+                ],
+                "runId": "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a",
+                "sampleCount": 1,
+                "scope": {
+                  "clockId": "cdp-network",
+                  "runId": "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a",
+                  "targetId": "c34-fixture-target"
+                },
+                "sourceCoverageRefs": [
+                  {
+                    "artifactId": "artifact-e8dc5d4f4a2e0a511bebf4fa578a913c511cde0e9d280fc7d6a2e3da532b645c",
+                    "sourceId": "network"
+                  }
+                ],
+                "sourceRefs": [
+                  {
+                    "artifactId": "artifact-e8dc5d4f4a2e0a511bebf4fa578a913c511cde0e9d280fc7d6a2e3da532b645c"
+                  }
+                ],
+                "unit": "ms",
+                "value": 85,
+                "windowId": "window-38ebead855573a21195d706e3d85ccd03b645a48687ec05546f54f6a3eaf35d1"
+              }
+            ],
+            "max": 85,
+            "median": 85,
+            "min": 85,
+            "n": 1,
+            "values": [
+              85
+            ]
+          },
+          "direction": "lower-is-better",
+          "excluded": {
+            "baseline": 0,
+            "current": 0
+          },
+          "method": "max:cdp-request-to-loading-finished",
+          "relativeDelta": {
+            "status": "measured",
+            "unit": "ratio",
+            "value": -0.15
+          },
+          "status": "measured",
+          "unit": "ms"
+        }
+      },
+      "scenarioHash": "74d830fa5b808def673000ba092396c726a3da8d5329a260e0d49bdf648f8748",
+      "schemaVersion": 2
+    },
+    "references": [
+      "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+      "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+      "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a",
+      "comparison-afdc418e7b0c0f0ba97c52d33a0cdc36616365f876eca4c4a4a3bdd9d9bcd56e",
+      "verification-7600ae950f54255834d039b79f08d13203b205c7c80591f77829bed602c39606"
+    ]
+  },
+  "aggregated": {
+    "verdict": {
+      "schemaVersion": 2,
+      "status": "inconclusive",
+      "acceptanceStatus": "inconclusive",
+      "nativeVerificationStatus": "inconclusive",
+      "criteriaId": "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+      "criteriaHash": "c236ade9bd81925a1069233e0a827ebd8a37a5b8e7f32703b42260c0d6c700a2",
+      "experimentId": "experiment-4cd3c8e4-50a4-4194-b3f6-1bb5d23cecc3",
+      "comparisonId": "comparison-afdc418e7b0c0f0ba97c52d33a0cdc36616365f876eca4c4a4a3bdd9d9bcd56e",
+      "runIds": [
+        "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+        "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a"
+      ],
+      "checks": [
+        {
+          "criterionId": "functional",
+          "status": "pass",
+          "evidenceRefs": [
+            "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34"
+          ],
+          "evidenceRefCount": 2
+        },
+        {
+          "criterionId": "network-decrease",
+          "criterion": "metric",
+          "metricId": "network.duration.max",
+          "status": "pass",
+          "observed": -0.15,
+          "unit": "ratio",
+          "evidenceRefs": [
+            {
+              "artifactId": "artifact-1716e2f764ad9ff5a8719094cce8d4f5e42fdd208c9a8e57f44a1a3afe07c918",
+              "observationId": "c34-network-fixture"
+            }
+          ],
+          "evidenceRefCount": 2
+        },
+        {
+          "criterionId": "cpu-bound",
+          "criterion": "metric",
+          "metricId": "cpu.sample.weight",
+          "status": "inconclusive",
+          "unit": "ms",
+          "reason": "A variant lacks eligible measured samples",
+          "evidenceRefs": [],
+          "evidenceRefCount": 0
+        }
+      ],
+      "limitations": [],
+      "limitationCount": 0,
+      "detailSections": [
+        "checks"
+      ]
+    },
+    "comparison": {
+      "schemaVersion": 2,
+      "criteriaRef": "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+      "criteriaHash": "c236ade9bd81925a1069233e0a827ebd8a37a5b8e7f32703b42260c0d6c700a2",
+      "experimentId": "experiment-4cd3c8e4-50a4-4194-b3f6-1bb5d23cecc3",
+      "scenarioHash": "74d830fa5b808def673000ba092396c726a3da8d5329a260e0d49bdf648f8748",
+      "baselineRunIds": [
+        "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34"
+      ],
+      "currentRunIds": [
+        "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a"
+      ],
+      "counts": {
+        "baseline": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 0,
+          "functionalInconclusive": 0,
+          "functionalPass": 1,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        },
+        "current": {
+          "attempted": 1,
+          "cancelled": 0,
+          "eligibleCompleted": 0,
+          "failed": 0,
+          "functionalFail": 0,
+          "functionalInconclusive": 0,
+          "functionalPass": 1,
+          "interrupted": 0,
+          "partial": 1,
+          "successful": 0
+        }
+      },
+      "comparability": {
+        "status": "comparable",
+        "reasons": []
+      },
+      "matching": {
+        "maxExcludedPerArm": 0,
+        "pairing": "unpaired"
+      },
+      "metrics": {
+        "cpu.sample.weight": {
+          "status": "unavailable",
+          "reason": "A variant lacks eligible measured samples",
+          "excluded": {
+            "baseline": 1,
+            "current": 1
+          },
+          "baseline": {
+            "n": 0
+          },
+          "current": {
+            "n": 0
+          }
+        },
+        "network.duration.max": {
+          "status": "measured",
+          "method": "max:cdp-request-to-loading-finished",
+          "unit": "ms",
+          "absoluteDelta": -15,
+          "relativeDelta": {
+            "status": "measured",
+            "unit": "ratio",
+            "value": -0.15
+          },
+          "excluded": {
+            "baseline": 0,
+            "current": 0
+          },
+          "baseline": {
+            "n": 1,
+            "median": 100
+          },
+          "current": {
+            "n": 1,
+            "median": 85
+          }
+        }
+      },
+      "omittedMetrics": 0,
+      "detailSections": [
+        "metrics",
+        "metricId+arm"
+      ]
+    },
+    "references": [
+      "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+      "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+      "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a",
+      "comparison-afdc418e7b0c0f0ba97c52d33a0cdc36616365f876eca4c4a4a3bdd9d9bcd56e",
+      "verification-7600ae950f54255834d039b79f08d13203b205c7c80591f77829bed602c39606"
+    ]
+  },
+  "references": [
+    "criteria-2c65af595f604fba1270fc07c0cad5a8878c85dc8f22574791c0a363ef0c6731",
+    "run-eb506bff-2fc2-40a4-af6a-5c842fd78e34",
+    "run-6e7bfd8f-8912-486d-b3dd-d7a3ada4b48a",
+    "comparison-afdc418e7b0c0f0ba97c52d33a0cdc36616365f876eca4c4a4a3bdd9d9bcd56e",
+    "verification-7600ae950f54255834d039b79f08d13203b205c7c80591f77829bed602c39606"
+  ],
+  "oracle": {
+    "networkEligible": true,
+    "networkCheck": "pass",
+    "functionalCheck": "pass",
+    "overall": "inconclusive",
+    "cpuVerified": false,
+    "causalityVerified": false
+  }
+}

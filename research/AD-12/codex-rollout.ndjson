@@ -1,0 +1,5 @@
+{"type":"session_meta","payload":{"cli_version":"fixture","prompt":"secret-canary"}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":75,"cached_input_tokens":28,"output_tokens":8,"reasoning_output_tokens":4},"last_token_usage":{"input_tokens":75,"cached_input_tokens":28,"output_tokens":8,"reasoning_output_tokens":4}}}}
+{"type":"compacted","payload":{"redacted":true}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":120,"cached_input_tokens":48,"output_tokens":17,"reasoning_output_tokens":9},"last_token_usage":{"input_tokens":45,"cached_input_tokens":20,"output_tokens":9,"reasoning_output_tokens":5}}}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":120,"cached_input_tokens":48,"output_tokens":17,"reasoning_output_tokens":9},"last_token_usage":{"input_tokens":45,"cached_input_tokens":20,"output_tokens":9,"reasoning_output_tokens":5}}}}

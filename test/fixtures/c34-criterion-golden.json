@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "comparisonId": "comparison-39315a6739fcbb1a2f851f606fa987c7e3b5d04af3a75fd8b7db01c535720ac9",
+  "criteriaId": "criteria-51c1adbdd8a3531000d2fc4122c75efa18a1fc362d6f95152e0653829f193d08",
+  "criteriaHash": "4a0bea3ac363c4c407a83f466964fcbd7532289ed293b070f0d0485b1d062f36",
+  "experimentId": "experiment-golden-fixture",
+  "acceptanceStatus": "fail",
+  "nativeVerificationStatus": "fail",
+  "status": "fail",
+  "runIds": [
+    "synthetic-recorded-aggregate-baseline",
+    "synthetic-recorded-aggregate-current"
+  ],
+  "checks": [
+    {
+      "criterionId": "functional",
+      "status": "pass",
+      "evidenceRefs": [
+        "synthetic-recorded-aggregate-baseline",
+        "synthetic-recorded-aggregate-current"
+      ]
+    },
+    {
+      "criterion": "metric",
+      "metricId": "render.interval.p95",
+      "operator": "decreaseByAtLeast",
+      "value": 0.05,
+      "unit": "ratio",
+      "status": "fail",
+      "observed": -0.0317725752508361,
+      "criterionId": "recorded-p95",
+      "evidenceRefs": []
+    }
+  ],
+  "limitations": []
+}
