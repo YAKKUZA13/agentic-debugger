@@ -83,6 +83,23 @@ fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n', { mode: 0o600 });
 
 Если нужен `.tgz`, собери его через `npm pack --workspace @yakkuza13/agentic-debugger`. Пока это dev-сборка `0.3.0-dev.0`. Статус 0.4 лежит [тут](docs/implementation/0.4/LIVE-ACCEPTANCE.md).
 
+## Как оно работает
+
+```mermaid
+flowchart TD
+    Agent["Агент задаёт шаги и условия успеха"] --> Capture["MCP прогоняет сценарий в отдельном Chrome"]
+    Capture --> Before["Прогон до правки · замеры сохранены локально"]
+    Before --> Diagnose["Отчёт со ссылками на замеры"]
+    Diagnose --> Change["Правка в приложении"]
+    Change --> Replay["MCP повторяет тот же сценарий"]
+    Before --> Compare["Сравнение до и после"]
+    Replay --> Compare
+    Compare --> Verify["Проверка заранее заданных критериев"]
+    Verify --> Result["PASS · FAIL · INCONCLUSIVE"]
+```
+
+Агент ищет причину и предлагает правку. MCP гоняет одни и те же шаги, сохраняет замеры и даёт ссылки на то, что реально увидел. Если данных для вывода мало, проверка может вернуть `inconclusive`. Для проверки готовых прогонов есть skill `regression-verification`, в нём порядок вызовов уже прописан.
+
 ## Чо ему дать порулить
 
 Запусти `npm run demo`. Это тестовый каталог на `http://127.0.0.1:4173/`. С `?fixture=network` сервер нарочно тормозит ответ на поиск.
